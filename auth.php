@@ -1,95 +1,113 @@
 <?php
-// Simple CORS headers
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
 header('Content-Type: application/json');
+session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    exit(0);
-}
+$action = $_POST['action'] ?? $_GET['action'] ?? '';
 
-$usersFile = 'users.json';
-
-// Create users file if it doesn't exist
-if (!file_exists($usersFile)) {
-    file_put_contents($usersFile, '[]');
-}
-
-$input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
-
-$action = $input['action'] ?? '';
-
-if ($action === 'register') {
-    handleRegister($input);
-} elseif ($action === 'login') {
-    handleLogin($input);
-} else {
-    echo json_encode(['success' => false, 'message' => 'Unknown action']);
-}
-
-function handleRegister($data) {
-    global $usersFile;
-    
-    $username = trim($data['username'] ?? '');
-    $email = trim($data['email'] ?? '');
-    $phone = trim($data['phone'] ?? '');
-    $password = $data['password'] ?? '';
-    
-    if (empty($username) || empty($email) || empty($password)) {
-        echo json_encode(['success' => false, 'message' => 'All fields are required']);
-        return;
+// Функция для чтения пользователей из JSON
+function readUsers() {
+    if (!file_exists('users.json')) {
+        file_put_contents('users.json', json_encode([]));
     }
-    
-    $users = json_decode(file_get_contents($usersFile), true) ?: [];
-    
-    foreach ($users as $user) {
-        if ($user['email'] === $email) {
-            echo json_encode(['success' => false, 'message' => 'Email already exists']);
-            return;
+    return json_decode(file_get_contents('users.json'), true) ?? [];
+}
+
+// Функция для записи пользователей в JSON
+function writeUsers($users) {
+    file_put_contents('users.json', json_encode($users, JSON_PRETTY_PRINT));
+}
+
+// Функция для хеширования пароля
+function hashPassword($password) {
+    return password_hash($password, PASSWORD_DEFAULT);
+}
+
+// Функция для проверки пароля
+function verifyPassword($password, $hash) {
+    return password_verify($password, $hash);
+}
+
+switch ($action) {
+    case 'register':
+        $username = $_POST['username'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $phone = $_POST['phone'] ?? '';
+        $password = $_POST['password'] ?? '';
+        
+        $users = readUsers();
+        
+        // Проверка на существующего пользователя
+        foreach ($users as $user) {
+            if ($user['email'] === $email) {
+                echo json_encode(['success' => false, 'message' => 'Пользователь с таким email уже существует!']);
+                exit;
+            }
+            if ($user['username'] === $username) {
+                echo json_encode(['success' => false, 'message' => 'Пользователь с таким логином уже существует!']);
+                exit;
+            }
         }
-    }
-    
-    $newUser = [
-        'id' => count($users) + 1,
-        'username' => $username,
-        'email' => $email,
-        'phone' => $phone,
-        'password' => $password, // Simple storage for demo
-        'created_at' => date('Y-m-d H:i:s')
-    ];
-    
-    $users[] = $newUser;
-    
-    if (file_put_contents($usersFile, json_encode($users, JSON_PRETTY_PRINT))) {
-        unset($newUser['password']);
-        echo json_encode(['success' => true, 'message' => 'Registration successful', 'user' => $newUser]);
-    } else {
-        echo json_encode(['success' => false, 'message' => 'Save error']);
-    }
-}
-
-function handleLogin($data) {
-    global $usersFile;
-    
-    $identifier = trim($data['identifier'] ?? '');
-    $password = $data['password'] ?? '';
-    
-    $users = json_decode(file_get_contents($usersFile), true) ?: [];
-    
-    $user = null;
-    foreach ($users as $u) {
-        if (($u['email'] === $identifier || $u['username'] === $identifier) && $u['password'] === $password) {
-            $user = $u;
-            break;
+        
+        // Создание нового пользователя
+        $newUser = [
+            'id' => uniqid(),
+            'username' => $username,
+            'email' => $email,
+            'phone' => $phone,
+            'password' => hashPassword($password),
+            'created_at' => date('Y-m-d H:i:s')
+        ];
+        
+        $users[] = $newUser;
+        writeUsers($users);
+        
+        echo json_encode(['success' => true, 'message' => 'Регистрация успешна!']);
+        break;
+        
+    case 'login':
+        $identifier = $_POST['identifier'] ?? '';
+        $password = $_POST['password'] ?? '';
+        
+        $users = readUsers();
+        $user = null;
+        
+        // Поиск пользователя по email или username
+        foreach ($users as $u) {
+            if ($u['email'] === $identifier || $u['username'] === $identifier) {
+                $user = $u;
+                break;
+            }
         }
-    }
-    
-    if ($user) {
-        unset($user['password']);
-        echo json_encode(['success' => true, 'message' => 'Login successful', 'user' => $user]);
-    } else {
-        echo json_encode(['success' => false, 'message' => 'Invalid credentials']);
-    }
+        
+        if ($user && verifyPassword($password, $user['password'])) {
+            $_SESSION['user'] = $user;
+            echo json_encode([
+                'success' => true, 
+                'user' => [
+                    'id' => $user['id'],
+                    'username' => $user['username'],
+                    'email' => $user['email']
+                ]
+            ]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Неверные учетные данные!']);
+        }
+        break;
+        
+    case 'logout':
+        session_destroy();
+        echo json_encode(['success' => true]);
+        break;
+        
+    case 'check':
+        if (isset($_SESSION['user'])) {
+            echo json_encode(['success' => true, 'user' => $_SESSION['user']]);
+        } else {
+            echo json_encode(['success' => false]);
+        }
+        break;
+        
+    default:
+        echo json_encode(['success' => false, 'message' => 'Неизвестное действие']);
 }
 ?>

@@ -1,0 +1,6 @@
+<Files "users.json">
+    Deny from all
+</Files>
+<Files "watches*.json">
+    Deny from all
+</Files>

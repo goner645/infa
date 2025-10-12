@@ -3,33 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineTracker - Ваш кинодневник</title>
+    <title>KinoLand - Ваш кинодневник</title>
     <style>
         :root {
             --primary-color: #000000;
             --secondary-color: #ffffff;
-            --accent-color: #666666;
+            --accent-color: #27ae60; /* Изменён на зелёный */
+            --accent-hover: #219653; /* Тёмно-зелёный для ховера */
+            --accent-light: #d5f2e3; /* Светло-зелёный для фона */
             --background-color: #ffffff;
             --text-color: #000000;
             --card-bg: #f5f5f5;
             --border-color: #dddddd;
+            --button-text-color: #177e42;
+            --gradient-primary: linear-gradient(135deg, #177e42, #18ac56); /* Зелёный градиент */
+            --gradient-secondary: linear-gradient(135deg, #d5f2e3, #e8f8ef); /* Светлый градиент */
         }
 
         .dark-theme {
-            --primary-color: #ffffff;
-            --secondary-color: #000000;
-            --accent-color: #888888;
+            --primary-color: #121212;
+            --secondary-color: #ffffff;
+            --accent-color: #2ecc71; /* Яркий зелёный для тёмной темы */
+            --accent-hover: #27ae60;
+            --accent-light: #1a3b2d; /* Тёмно-зелёный для фона */
             --background-color: #121212;
             --text-color: #ffffff;
             --card-bg: #1a1a1a;
             --border-color: #333333;
+            --button-text-color: #177e42;
+            --gradient-primary: linear-gradient(135deg, #177e42, #18ac56);
+            --gradient-secondary: linear-gradient(135deg, #1a3b2d, #214e3a);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         body {
@@ -41,13 +51,13 @@
 
         /* Header */
         header {
-            background-color: var(--primary-color);
+            background: var(--gradient-primary); /* Градиентный хедер */
             color: var(--secondary-color);
             padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 15px rgba(39, 174, 96, 0.2);
         }
 
         .container {
@@ -68,24 +78,29 @@
             font-weight: bold;
             color: var(--secondary-color);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 1.5rem;
         }
 
         .nav-links a {
             color: var(--secondary-color);
             text-decoration: none;
             padding: 0.5rem 1rem;
-            border-radius: 4px;
-            transition: background-color 0.3s;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
         }
 
         .nav-links a:hover, .nav-links a.active {
-            background-color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
         }
 
         .auth-buttons {
@@ -94,17 +109,27 @@
         }
 
         .btn {
-            padding: 0.5rem 1rem;
+            padding: 0.6rem 1.2rem;
             border: none;
-            border-radius: 4px;
+            border-radius: 25px;
             cursor: pointer;
-            background-color: var(--accent-color);
-            color: var(--secondary-color);
-            transition: background-color 0.3s;
+            background-color: var(--secondary-color);
+            color: var(--button-text-color);
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         .btn:hover {
-            background-color: var(--primary-color);
+            background-color: var(--accent-hover);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
         }
 
         /* Main Content */
@@ -125,14 +150,28 @@
             font-size: 2rem;
             margin-bottom: 2rem;
             color: var(--text-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
         }
 
         /* Search and Filters */
         .search-section {
-            background-color: var(--card-bg);
+            background: var(--gradient-secondary);
             padding: 2rem;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-color);
         }
 
         .search-bar {
@@ -143,11 +182,19 @@
 
         .search-bar input {
             flex: 1;
-            padding: 0.75rem;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
             background-color: var(--background-color);
             color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
         }
 
         .filters {
@@ -164,14 +211,21 @@
         .filter-group label {
             margin-bottom: 0.5rem;
             font-weight: bold;
+            color: var(--accent-color);
         }
 
         .filter-group select, .filter-group input {
-            padding: 0.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
+            padding: 0.6rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
             background-color: var(--background-color);
             color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .filter-group select:focus, .filter-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
         }
 
         /* Content Grid */
@@ -183,26 +237,35 @@
         }
 
         .content-card {
+            width: 230px;
             background-color: var(--card-bg);
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             cursor: pointer;
+            border: 1px solid var(--border-color);
+            position: relative;
         }
 
         .content-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(39, 174, 96, 0.15);
+            border-color: var(--accent-color);
         }
 
         .content-poster {
             width: 100%;
             height: 300px;
             object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .content-card:hover .content-poster {
+            transform: scale(1.05);
         }
 
         .content-info {
-            padding: 1rem;
+            padding: 1.2rem;
         }
 
         .content-title {
@@ -211,12 +274,14 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            font-weight: bold;
         }
 
         .content-meta {
             font-size: 0.9rem;
             color: var(--accent-color);
             margin-bottom: 1rem;
+            font-weight: 500;
         }
 
         .content-actions {
@@ -230,11 +295,19 @@
             cursor: pointer;
             font-size: 1.2rem;
             color: var(--accent-color);
-            transition: color 0.3s;
+            transition: all 0.3s;
+            padding: 0.3rem;
+            border-radius: 50%;
+        }
+
+        .action-btn:hover {
+            background-color: var(--accent-light);
+            transform: scale(1.2);
         }
 
         .action-btn.active {
             color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.1);
         }
 
         /* Authentication Modals */
@@ -253,10 +326,12 @@
             background-color: var(--background-color);
             margin: 5% auto;
             padding: 2rem;
-            border-radius: 8px;
+            border-radius: 12px;
             width: 90%;
             max-width: 400px;
             position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-top: 4px solid var(--accent-color);
         }
 
         .close {
@@ -266,11 +341,19 @@
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
         }
 
         .auth-tabs {
             display: flex;
             margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
         }
 
         .auth-tab {
@@ -278,11 +361,13 @@
             padding: 1rem;
             text-align: center;
             cursor: pointer;
-            border-bottom: 2px solid var(--border-color);
+            transition: all 0.3s;
+            font-weight: 500;
         }
 
         .auth-tab.active {
-            border-bottom: 2px solid var(--primary-color);
+            background: var(--gradient-primary);
+            color: white;
         }
 
         .auth-form {
@@ -294,55 +379,97 @@
         }
 
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: bold;
+            color: var(--accent-color);
         }
 
         .form-group input {
             width: 100%;
             padding: 0.75rem;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
             background-color: var(--background-color);
             color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
         }
 
         /* Profile Section */
         .profile-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
+            gap: 1.5rem;
             margin-bottom: 2rem;
         }
 
         .stat-card {
-            background-color: var(--card-bg);
+            background: var(--gradient-secondary);
             padding: 1.5rem;
-            border-radius: 8px;
+            border-radius: 12px;
             text-align: center;
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
         }
 
         .stat-number {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: bold;
-            color: var(--primary-color);
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .content-tab {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--accent-color);
+            background: none;
+            color: var(--accent-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .content-tab.active, .content-tab:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
         }
 
         /* Settings */
         .settings-option {
             background-color: var(--card-bg);
             padding: 1.5rem;
-            margin-bottom: 1rem;
-            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
         }
 
         .settings-option h3 {
             margin-bottom: 1rem;
+            color: var(--accent-color);
         }
 
         .theme-options, .language-options {
@@ -352,24 +479,31 @@
         }
 
         .theme-btn, .language-btn {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border-color);
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--border-color);
             background: none;
             color: var(--text-color);
-            border-radius: 4px;
+            border-radius: 8px;
             cursor: pointer;
+            transition: all 0.3s;
         }
 
         .theme-btn.active, .language-btn.active {
-            background-color: var(--primary-color);
-            color: var(--secondary-color);
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .theme-btn:hover, .language-btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
         }
 
         /* Footer */
         footer {
-            background-color: var(--primary-color);
+            background: var(--gradient-primary);
             color: var(--secondary-color);
-            padding: 2rem 0;
+            padding: 2.5rem 0;
             margin-top: 3rem;
         }
 
@@ -378,6 +512,34 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+        }
+
+        /* Badge for new/upcoming content */
+        .upcoming-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        /* Rating badge */
+        .rating-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
         }
 
         /* Responsive */
@@ -398,6 +560,12 @@
             .content-grid {
                 grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
             }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -406,7 +574,7 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <a href="#" class="logo">CineTracker</a>
+                <a href="#" class="logo">KinoLand</a>
                 
                 <nav>
                     <ul class="nav-links">
@@ -459,6 +627,9 @@
                                 <option value="fantasy">Фэнтези</option>
                                 <option value="horror">Ужасы</option>
                                 <option value="sci-fi">Научная фантастика</option>
+                                <option value="crime">Криминал</option>
+        <option value="mystery">Детектив</option>
+        <option value="animation">Анимация</option>
                             </select>
                         </div>
                         
@@ -618,116 +789,1032 @@
 
     <script>
     // Translation dictionary
-    const translations = {
-        ru: {
-            discover: "Поиск",
-            myContent: "Мой контент",
-            upcoming: "Скоро выйдет",
-            settings: "Настройки",
-            searchPlaceholder: "Поиск по названию, актеру, режиссеру...",
-            watched: "Просмотрено",
-            watchlist: "Хочу посмотреть",
-            favorites: "Избранное"
-        },
-        en: {
-            discover: "Discover",
-            myContent: "My Content",
-            upcoming: "Upcoming",
-            settings: "Settings",
-            searchPlaceholder: "Search by title, actor, director...",
-            watched: "Watched",
-            watchlist: "Watchlist",
-            favorites: "Favorites"
-        }
-    };
+const translations = {
+    ru: {
+        discover: "Поиск",
+        myContent: "Мой контент",
+        upcoming: "Скоро выйдет",
+        settings: "Настройки",
+        login: "Войти",
+        register: "Регистрация",
+        searchPlaceholder: "Поиск по названию, актеру, режиссеру...",
+        searchBtn: "Найти",
+        contentType: "Тип контента:",
+        all: "Все",
+        genre: "Жанр:",
+        allGenres: "Все жанры",
+        action: "Боевик",
+        comedy: "Комедия",
+        drama: "Драма",
+        fantasy: "Фэнтези",
+        horror: "Ужасы",
+        sciFi: "Научная фантастика",
+        yearFrom: "Год от:",
+        yearTo: "Год до:",
+        watched: "Просмотрено",
+        watchlist: "Хочу посмотреть",
+        favorites: "Избранное",
+        welcome: "Добро пожаловать",
+        profileStats: "Статистика профиля",
+        watchedCount: "Просмотрено",
+        watchlistCount: "Хочу посмотреть",
+        favoritesCount: "В избранном",
+        crime: "Криминал",
+        mystery: "Детектив",
+        animation: "Анимация",
+        accountSettings: "Настройки аккаунта",
+        theme: "Тема оформления",
+        lightTheme: "Светлая",
+        darkTheme: "Темная",
+        language: "Язык интерфейса",
+        accountManagement: "Управление аккаунтом",
+        logout: "Выйти из аккаунта",
+        loginIdentifier: "Email или телефон:",
+        password: "Пароль:",
+        username: "Логин:",
+        email: "Email:",
+        phone: "Телефон (опционально):",
+        confirmPassword: "Подтвердите пароль:",
+        verificationCode: "Код подтверждения",
+        enterCode: "Введите код",
+        verify: "Подтвердить",
+        noContent: "Контент не найден",
+        noUserContent: "Войдите в аккаунт чтобы увидеть ваш контент",
+        emptyList: "У вас пока нет контента в",
+        copyright: "Все права защищены.",
+        tagline: "Ваш надежный спутник в мире кино",
+        movie: "Фильм",
+        series: "Сериал",
+        animation: "Мультфильм",
+        removeWatched: "Убрать из просмотренных",
+        markWatched: "Отметить как просмотренное",
+        removeWatchlist: "Убрать из желаемого",
+        addWatchlist: "Добавить в желаемое",
+        removeFavorite: "Убрать из избранного",
+        addFavorite: "Добавить в избранное",
+    },
+    en: {
+        discover: "Discover",
+        myContent: "My Content",
+        upcoming: "Upcoming",
+        settings: "Settings",
+        login: "Login",
+        register: "Register",
+        searchPlaceholder: "Search by title, actor, director...",
+        searchBtn: "Search",
+        contentType: "Content Type:",
+        all: "All",
+        movie: "Movies",
+        series: "Series",
+        animation: "Animation",
+        genre: "Genre:",
+        allGenres: "All genres",
+        action: "Action",
+        comedy: "Comedy",
+        drama: "Drama",
+        fantasy: "Fantasy",
+        horror: "Horror",
+        sciFi: "Sci-Fi",
+        yearFrom: "Year from:",
+        yearTo: "Year to:",
+        watched: "Watched",
+        watchlist: "Watchlist",
+        favorites: "Favorites",
+        welcome: "Welcome",
+        profileStats: "Profile Statistics",
+        watchedCount: "Watched",
+        watchlistCount: "Watchlist",
+        favoritesCount: "Favorites",
+        accountSettings: "Account Settings",
+        theme: "Theme",
+        lightTheme: "Light",
+        darkTheme: "Dark",
+        language: "Interface Language",
+        accountManagement: "Account Management",
+        logout: "Logout",
+        loginIdentifier: "Email or phone:",
+        password: "Password:",
+        username: "Username:",
+        email: "Email:",
+        crime: "Crime",
+        mystery: "Mystery",
+        animation: "Animation",
+        phone: "Phone (optional):",
+        confirmPassword: "Confirm password:",
+        verificationCode: "Verification code",
+        enterCode: "Enter code",
+        verify: "Verify",
+        noContent: "No content found",
+        noUserContent: "Login to see your content",
+        emptyList: "You don't have any content in",
+        copyright: "All rights reserved.",
+        tagline: "Your reliable companion in the world of cinema",
+        movie: "Movie",
+        series: "Series",
+        animation: "Animation",
+        removeWatched: "Remove from watched",
+        markWatched: "Mark as watched",
+        removeWatchlist: "Remove from watchlist",
+        addWatchlist: "Add to watchlist",
+        removeFavorite: "Remove from favorites",
+        addFavorite: "Add to favorites",
+    },
+    fr: {
+        crime: "Crime",
+        mystery: "Mystère",
+        animation: "Animation",
+        discover: "Découvrir",
+        myContent: "Mon Contenu",
+        upcoming: "À venir",
+        settings: "Paramètres",
+        login: "Connexion",
+        register: "Inscription",
+        searchPlaceholder: "Rechercher par titre, acteur, réalisateur...",
+        searchBtn: "Rechercher",
+        contentType: "Type de contenu:",
+        all: "Tous",
+        movie: "Films",
+        series: "Séries",
+        animation: "Animation",
+        genre: "Genre:",
+        allGenres: "Tous les genres",
+        action: "Action",
+        comedy: "Comédie",
+        drama: "Drame",
+        fantasy: "Fantaisie",
+        horror: "Horreur",
+        sciFi: "Science-fiction",
+        yearFrom: "Année de:",
+        yearTo: "Année à:",
+        watched: "Regardé",
+        watchlist: "À regarder",
+        favorites: "Favoris",
+        welcome: "Bienvenue",
+        profileStats: "Statistiques du profil",
+        watchedCount: "Regardé",
+        watchlistCount: "À regarder",
+        favoritesCount: "Favoris",
+        accountSettings: "Paramètres du compte",
+        theme: "Thème",
+        lightTheme: "Clair",
+        darkTheme: "Sombre",
+        language: "Langue de l'interface",
+        accountManagement: "Gestion du compte",
+        logout: "Déconnexion",
+        loginIdentifier: "Email ou téléphone:",
+        password: "Mot de passe:",
+        username: "Nom d'utilisateur:",
+        email: "Email:",
+        phone: "Téléphone (optionnel):",
+        confirmPassword: "Confirmer le mot de passe:",
+        verificationCode: "Code de vérification",
+        enterCode: "Entrez le code",
+        verify: "Vérifier",
+        noContent: "Aucun contenu trouvé",
+        noUserContent: "Connectez-vous pour voir votre contenu",
+        emptyList: "Vous n'avez aucun contenu dans",
+        copyright: "Tous droits réservés.",
+        tagline: "Votre compagnon fiable dans le monde du cinéma",
+        movie: "Film",
+        series: "Série",
+        animation: "Animation",
+        removeWatched: "Retirer des visionnés",
+        markWatched: "Marquer comme visionné",
+        removeWatchlist: "Retirer de la liste",
+        addWatchlist: "Ajouter à la liste",
+        removeFavorite: "Retirer des favoris",
+        addFavorite: "Ajouter aux favoris",
+    },
+    de: {
+        discover: "Entdecken",
+        myContent: "Meine Inhalte",
+        upcoming: "Demnächst",
+        settings: "Einstellungen",
+        login: "Anmelden",
+        register: "Registrieren",
+        searchPlaceholder: "Suche nach Titel, Schauspieler, Regisseur...",
+        searchBtn: "Suchen",
+        contentType: "Inhaltstyp:",
+        all: "Alle",
+        movie: "Filme",
+        series: "Serien",
+        animation: "Animation",
+        genre: "Genre:",
+        crime: "Krimi",
+        mystery: "Mystery",
+        animation: "Animation",
+        allGenres: "Alle Genres",
+        action: "Action",
+        comedy: "Komödie",
+        drama: "Drama",
+        fantasy: "Fantasy",
+        horror: "Horror",
+        sciFi: "Science-Fiction",
+        yearFrom: "Jahr von:",
+        yearTo: "Jahr bis:",
+        watched: "Gesehen",
+        watchlist: "Watchlist",
+        favorites: "Favoriten",
+        welcome: "Willkommen",
+        profileStats: "Profilstatistiken",
+        watchedCount: "Gesehen",
+        watchlistCount: "Watchlist",
+        favoritesCount: "Favoriten",
+        accountSettings: "Kontoeinstellungen",
+        theme: "Thema",
+        lightTheme: "Hell",
+        darkTheme: "Dunkel",
+        language: "Sprache der Oberfläche",
+        accountManagement: "Kontoverwaltung",
+        logout: "Abmelden",
+        loginIdentifier: "E-Mail oder Telefon:",
+        password: "Passwort:",
+        username: "Benutzername:",
+        email: "E-Mail:",
+        phone: "Telefon (optional):",
+        confirmPassword: "Passwort bestätigen:",
+        verificationCode: "Bestätigungscode",
+        enterCode: "Code eingeben",
+        verify: "Bestätigen",
+        noContent: "Keine Inhalte gefunden",
+        noUserContent: "Melden Sie sich an, um Ihre Inhalte zu sehen",
+        emptyList: "Sie haben keine Inhalte in",
+        copyright: "Alle Rechte vorbehalten.",
+        tagline: "Ihr zuverlässiger Begleiter in der Welt des Kinos",
+        movie: "Film",
+        series: "Serie",
+        animation: "Animation",
+        removeWatched: "Aus Gesehen entfernen",
+        markWatched: "Als gesehen markieren",
+        removeWatchlist: "Aus Watchlist entfernen",
+        addWatchlist: "Zur Watchlist hinzufügen",
+        removeFavorite: "Aus Favoriten entfernen",
+        addFavorite: "Zu Favoriten hinzufügen",
+    },
+    zh: {
+        discover: "发现",
+        myContent: "我的内容",
+        upcoming: "即将上映",
+        settings: "设置",
+        login: "登录",
+        register: "注册",
+        searchPlaceholder: "按标题、演员、导演搜索...",
+        searchBtn: "搜索",
+        contentType: "内容类型:",
+        all: "全部",
+        movie: "电影",
+        series: "系列剧",
+        animation: "动画",
+        genre: "类型:",
+        allGenres: "所有类型",
+         crime: "犯罪",
+        mystery: "悬疑",
+        animation: "动画",
+        action: "动作",
+        comedy: "喜剧",
+        drama: "剧情",
+        fantasy: "奇幻",
+        horror: "恐怖",
+        sciFi: "科幻",
+        yearFrom: "起始年份:",
+        yearTo: "结束年份:",
+        watched: "已观看",
+        watchlist: "想看",
+        favorites: "收藏",
+        welcome: "欢迎",
+        profileStats: "个人资料统计",
+        watchedCount: "已观看",
+        watchlistCount: "想看",
+        favoritesCount: "收藏",
+        accountSettings: "账户设置",
+        theme: "主题",
+        lightTheme: "浅色",
+        darkTheme: "深色",
+        language: "界面语言",
+        accountManagement: "账户管理",
+        logout: "退出登录",
+        loginIdentifier: "邮箱或电话:",
+        password: "密码:",
+        username: "用户名:",
+        email: "邮箱:",
+        phone: "电话 (可选):",
+        confirmPassword: "确认密码:",
+        verificationCode: "验证码",
+        enterCode: "输入验证码",
+        verify: "验证",
+        noContent: "未找到内容",
+        noUserContent: "登录以查看您的内容",
+        emptyList: "您还没有任何内容在",
+        copyright: "版权所有。",
+        tagline: "您在电影世界的可靠伙伴",
+        movie: "电影",
+        series: "系列剧",
+        animation: "动画",
+        removeWatched: "从已观看移除",
+        markWatched: "标记为已观看",
+        removeWatchlist: "从想看列表移除",
+        addWatchlist: "添加到想看列表",
+        removeFavorite: "从收藏移除",
+        addFavorite: "添加到收藏",
+    }
+};
 
     // Sample content database
     const contentDatabase = [
-        {
-            id: 1,
-            title: "Интерстеллар",
-            originalTitle: "Interstellar",
-            type: "movie",
-            genre: ["sci-fi", "drama"],
-            year: 2014,
-            director: "Кристофер Нолан",
-            actors: ["Мэттью Макконахи", "Энн Хэтэуэй"],
-            poster: "https://via.placeholder.com/300x450/666666/ffffff?text=Interstellar",
-            rating: 8.6,
-            description: "Фантастический эпос о путешествии через червоточину в поисках нового дома для человечества.",
-            upcoming: false
-        },
-        {
-            id: 2,
-            title: "Игра Престолов",
-            originalTitle: "Game of Thrones",
-            type: "series",
-            genre: ["fantasy", "drama"],
-            year: 2011,
-            director: "Дэвид Бениофф",
-            actors: ["Эмилия Кларк", "Кит Харингтон"],
-            poster: "https://via.placeholder.com/300x450/666666/ffffff?text=Game+of+Thrones",
-            rating: 9.3,
-            description: "Эпическая сага о борьбе за Железный Трон Семи Королевств.",
-            upcoming: false
-        },
-        {
-            id: 3,
-            title: "Король Лев",
-            originalTitle: "The Lion King",
-            type: "animation",
-            genre: ["animation", "drama"],
-            year: 1994,
-            director: "Роджер Аллерс",
-            actors: ["Мэттью Бродерик", "Джереми Айронс"],
-            poster: "https://images.justwatch.com/poster/29885588/s718/the-lion-king.jpg",
-            rating: 8.5,
-            description: "История взросления львенка Симбы.",
-            upcoming: false
-        },
-        {
-            id: 4,
-            title: "Дюна: Часть вторая",
-            originalTitle: "Dune: Part Two",
-            type: "movie",
-            genre: ["sci-fi", "action"],
-            year: 2024,
-            director: "Дени Вильнёв",
-            actors: ["Тимоти Шаламе", "Зендея"],
-            poster: "https://via.placeholder.com/300x450/666666/ffffff?text=Dune+2",
-            rating: null,
-            description: "Продолжение эпической саги по романам Фрэнка Герберта.",
-            upcoming: true
-        }
-    ];
+    // ФИЛЬМЫ
+    {
+        id: 1,
+        title: "Интерстеллар",
+        originalTitle: "Interstellar",
+        type: "movie",
+        genre: ["sci-fi", "drama"],
+        year: 2014,
+        director: "Кристофер Нолан",
+        actors: ["Мэттью Макконахи", "Энн Хэтэуэй", "Джессика Честейн"],
+        poster: "https://preview.redd.it/jki7chxi2ij71.jpg?width=640&crop=smart&auto=webp&s=fd1daa1dd09d7cc0addeabba1d412382fcebce44",
+        rating: 8.6,
+        description: "Фантастический эпос о путешествии через червоточину в поисках нового дома для человечества.",
+        upcoming: false
+    },
+    {
+        id: 2,
+        title: "Криминальное чтиво",
+        originalTitle: "Pulp Fiction",
+        type: "movie",
+        genre: ["action", "drama"],
+        year: 1994,
+        director: "Квентин Тарантино",
+        actors: ["Джон Траволта", "Сэмюэл Л. Джексон", "Ума Турман"],
+        poster: "https://kinopoisk-ru.clstorage.net/b1G49f247/22e3ea61RW_j/_c2wzrnQTbzJrVDrVFRT8TOD-DqMkF7hwYwqzcQNkXx4eedW7mgr_WU-_qd5Hu7aQUPP-8ti5xgqquR_ZOGrw_ztxT-tVe3JKAmg25QxFwCG5iz-SBU6oBC5_3g2_pP_Wu7FNRzqKTtxCvrG_CsLDkVDKm-Lw5M8TYyFeDHVXwCs_SEvnCDtvowc82sFBEAUQ0F5jKyjnZVjfzjOFhzhv3g_p-YuCui58KopAQwaqo7Ugrmd6cTynZw-0DnA5d4CnH_QzU3Q3X7cDDFqhSRCVILzKNwd8N83AH5JbLX_oK36nlRmzAt4qBL56rKP-sjvhTLZ_vpnUJ-9X9MakIT8w64eor6tQM1_jZwyaRSk0JSgIfo-_sK-hgJumJ4EjQEsGI1k1N7LC2rj2yviXdqJHdVCWe26VFKNft1RKoNVHhN_jcMNDmO9Xw2dsmmmNGNnwAMZPD7yzbYwvRqf1g4DjancZWSeudnbI9rLoCy5W3-0YYv-SBfADA8f4hgxpi3wzR1TXXwwHd9eTGPItLWit3DhejyO8QwmQ8_6zBadsawIfUSnHGiqy4FaqTLOq8p-dSFJ3zgW4X9cr0A44ZWu03x9Y39cs52cjX3z6RV0MeSyAQh_7eONtEPOiS-UnBCNKA4FlGwoKSiDe3tQvita35cBmb-I9cNdrJ5z-pAm_yN9rfG8_rK_jV8doZt0ZGFGczALvMyTT7UCPjusVVxBLBhtJGRMyAi5QkoKwI77y1_3IHoe2ueij0_f8fshBv2T3D9RXhwAbxzP7_NYpSVy55BheU1cUm9lAk6LjBYu8w953HZkXenaOjH5qTCNO7qNpJJLvSn1YI5-j6FKs6W-QJ0vwK3_ozx_XA3TWMbHMJXAEjpfDsAf1aJfql30fSK96-4ltr1J2qlj6KsDv8oa7EdTCtyIJYOOXN-TmSH0T6C-X9EdvCHdTW59YFokJYH20_LqX-2S_feBDbsOp65jzhptZXUO2dm5A1iI8z2J2MymAeluW1QQLy4fU2lgtl3hbN0wrx9DnW9-TOI7hUUQ9wEi-wzcEQ-HIa27TFdfcOx7rZX0ryoZiRM5OyMv-Pkv1rHL3fpVw16P_YJ6YURMUNwtcHysYa7e_m_Ri6UGkLVC4Oh-jUE9VHNceO9l_3P8KA-EZTxK-clwaTnQbQqrHRUw2-87laDf_I0A69DWbQMMr3O93ZDcjywOMVl2duBFA5E6_I6wbyRzzKs8pI2DbaosBGQNKEl40AkrUC7qi32Us_os6VfzXB4sIgsy1N5h368h_1wyDq1-L5LLN2cS1vDDGj7Ngz70AJ26fJf_s1-JXCU2b3s5a2DYyYBfu2ks1SBIbNtEEr9NPdIIs3dOY72t4f98II0N736TmNZVIlWAAMh-3sLvBVHt6L5EfFLN2o421C7qOyrh61lRnnnrbsVx6i-5h4Jfrl0iOIAkfuLsTuE-_8PcXH5_8AmVFSK2o6Nbbg6QL8ex3kgf1dzg3Wu9hpRtGXk7QElKop3Zya4EYrof2deA7zwfsChgNB2w3KyzTo-ATp8N3BAK5KdAp2ExSmxvYj2EsZ7YvpSN8y4IPUfnXBgY6YCbSOFviNuOlgLov4j3Mp8srgHpc_ZM8Sx9YK3-QL_cbT9h6eVkMseCcIusD7A_lJMPGj21jYBNyI-VtV16i9kgiriQTFq7XnSiil_IJFKvLe8iOXPljxN8PtC__aPdnv0M8GnGpTIUk_MKfhzw_pQQvdl_Ba-jLdiOdIdcGQraoljJAH5LOOzEMIouCwdQnwy_ozgSNF2Tn5_Br1xwPM0tveB5xoYilrMyiA0-sx6no24KH5VPUq2a_gT2zdv56gFLuLNO27jcdTOp_BploA1f_YMLM_cvoKwcsKwuY76_vXzRySUHY_VBkVoOnoMPVmIuSS6l7CBtmnykhExYubtB6NvArxuJbGTgik2bFbLdXB2jGSM3zPEMfoMcrVKPfs_Oo7g3FvIXMxO4HC2TDNQx_FkvBa0RjGldpyacKtmZc3op4T74m1-0Aytt2eQxPiweYBohpvzBrD1xvKxTP09eHPPYpKTitQMwKa1P4j61on543AdtUQ0o77fkz_pICUMpuZAOWPlMVyLoTOnWMM0PDRMbITRP4s784N9vURzO_Y5xWDbE8CUjkDo8H0JvZCFs6s3mH3Ou2m3nR2_4Gfqy-rkinnuI7ibDeBxrZALP713hGWNk3YJ8PSLtvWJdH13Nkfs2ZRKkgUNq_U1AvydRzitMp0ww__ndpvVMKBsok9taIm6r6s6kMZoMmEeDf8xdElqAlU_T_-8TDM2wP0yNHEDY5YbwBHMxy7wOc03WklxIzfYswG-YDFdlPphrySEJWLI_6AudJoOKfSvmYM1-v-JaUYeN0k8dEr6_g71vbf4TyyTms1fAc5mcL8Ov9yN_2Xxn3-ONiJ-k9Gwo-YjBGLjTDOtLX6Yy-NzK10FcDk8i6KD1_iEdHRPP3ZG9nV1eYng2VVKU4CMaL35wzPQBbFhvl28xbknfRLW9KEoKkQvJAo75-M-U8UhsqPThnj5tEmrjN9yi_m_BLa4Cvq-_nKLIprZSNLLD-R3_867mEJ_6_XW-4v54TFdmvAp7uKMryND-a0isRDCrXGrXkVxP3SAbIecdsk2f0E1fY-3NLG-wC3RGIvURcip-_-L-5LBd2V3HfnJ8G68nBK8pSYvg2dsibBtIzkSAuX5JJxCdbg7huKFkLSLOzeGfDAH9Ho8vQiikZCBUo7DJrJxDPfSTLHr9l03CnWocFyQd6wgqowu4gAzKyZwkEPoeK5dRL368ExtC954zDq2Azixx3s7dLAGotWeQNWAx2b3usV7mg4yqv5U8Qy04rlXmDtqK-oFKmKMt-Iv_NBKq74uV8x5s_QHYwXe9gL7ss98uUf_tvVwAaVdW4AWycLkODjBttrIsK3w0bzGuyf2l5VxLOzszO8sRTMq7vNXh6O4K1iA94",
+        rating: 8.9,
+        description: "Несколько историй преступников в Лос-Анджелесе переплетаются в культовом фильме.",
+        upcoming: false
+    },
+    {
+        id: 3,
+        title: "Форрест Гамп",
+        originalTitle: "Forrest Gump",
+        type: "movie",
+        genre: ["drama", "comedy"],
+        year: 1994,
+        director: "Роберт Земекис",
+        actors: ["Том Хэнкс", "Робин Райт", "Гэри Синиз"],
+        poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/3560b757-9b95-45ec-af8c-623972370f9d/300x450",
+        rating: 8.8,
+        description: "История человека с низким IQ, который неосознанно влияет на ключевые события истории США.",
+        upcoming: false
+    },
+    {
+        id: 4,
+        title: "Начало",
+        originalTitle: "Inception",
+        type: "movie",
+        genre: ["sci-fi", "action"],
+        year: 2010,
+        director: "Кристофер Нолан",
+        actors: ["Леонардо ДиКаприо", "Марион Котийяр", "Джозеф Гордон-Левитт"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.8,
+        description: "Вор, специализирующийся на краже идей из подсознания, получает задание внедрить идею.",
+        upcoming: false
+    },
+    {
+        id: 5,
+        title: "Список Шиндлера",
+        originalTitle: "Schindler's List",
+        type: "movie",
+        genre: ["drama", "history"],
+        year: 1993,
+        director: "Стивен Спилберг",
+        actors: ["Лиам Нисон", "Рэйф Файнс", "Бен Кингсли"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNDE4OTMxMTctNmRhYy00NWE2LTg3YzItYTk3M2UwOTU5Njg4XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.0,
+        description: "Немецкий промышленник спасает жизни тысяч польских евреев во время Холокоста.",
+        upcoming: false
+    },
+    {
+        id: 6,
+        title: "Крестный отец",
+        originalTitle: "The Godfather",
+        type: "movie",
+        genre: ["drama", "crime"],
+        year: 1972,
+        director: "Фрэнсис Форд Коппола",
+        actors: ["Марлон Брандо", "Аль Пачино", "Джеймс Каан"],
+        poster: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.2,
+        description: "Эпическая история сицилийской мафиозной семьи в послевоенной Америке.",
+        upcoming: false
+    },
+    {
+        id: 7,
+        title: "Темный рыцарь",
+        originalTitle: "The Dark Knight",
+        type: "movie",
+        genre: ["action", "drama"],
+        year: 2008,
+        director: "Кристофер Нолан",
+        actors: ["Кристиан Бейл", "Хит Леджер", "Аарон Экхарт"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.0,
+        description: "Бэтмен сталкивается с Джокером, хаотичным преступником, желающим погрузить Готэм в хаос.",
+        upcoming: false
+    },
+    {
+        id: 8,
+        title: "Побег из Шоушенка",
+        originalTitle: "The Shawshank Redemption",
+        type: "movie",
+        genre: ["drama"],
+        year: 1994,
+        director: "Фрэнк Дарабонт",
+        actors: ["Тим Роббинс", "Морган Фриман", "Боб Гантон"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNDE3ODcxYzMtY2YzZC00NmNlLWJiNDMtZDViZWM2MzIxZDYwXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.3,
+        description: "Двое заключенных заводят дружбу, находя утешение и искупление через простые поступки.",
+        upcoming: false
+    },
+    {
+        id: 9,
+        title: "Властелин колец: Братство кольца",
+        originalTitle: "The Lord of the Rings: The Fellowship of the Ring",
+        type: "movie",
+        genre: ["fantasy", "adventure"],
+        year: 2001,
+        director: "Питер Джексон",
+        actors: ["Элайджа Вуд", "Иэн Маккеллен", "Вигго Мортенсен"],
+        poster: "https://m.media-amazon.com/images/M/MV5BN2EyZjM3NzUtNWUzMi00MTgxLWI0NTctMzY4M2VlOTdjZWRiXkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.8,
+        description: "Скромный хоббит из Шира и восемь спутников отправляются в поход к Роковой Горе.",
+        upcoming: false
+    },
+    {
+        id: 10,
+        title: "Бойцовский клуб",
+        originalTitle: "Fight Club",
+        type: "movie",
+        genre: ["drama"],
+        year: 1999,
+        director: "Дэвид Финчер",
+        actors: ["Брэд Питт", "Эдвард Нортон", "Хелена Бонэм Картер"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNDIzNDU0YzEtYzE5Ni00ZjlkLTk5ZjgtNjM3NWE4YzA3Nzk3XkEyXkFqcGdeQXVyMjUzOTY1NTc@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.8,
+        description: "Недовольный своей жизнью белый воротничок образует подпольный бойцовский клуб.",
+        upcoming: false
+    },
+    {
+        id: 11,
+        title: "Матрица",
+        originalTitle: "The Matrix",
+        type: "movie",
+        genre: ["sci-fi", "action"],
+        year: 1999,
+        director: "Лана и Лилли Вачовски",
+        actors: ["Киану Ривз", "Лоренс Фишберн", "Керри-Энн Мосс"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.7,
+        description: "Хакер узнает шокирующую правду о своей реальности и своей роли в войне против ее контролеров.",
+        upcoming: false
+    },
+    {
+        id: 12,
+        title: "Зеленая миля",
+        originalTitle: "The Green Mile",
+        type: "movie",
+        genre: ["drama", "fantasy"],
+        year: 1999,
+        director: "Фрэнк Дарабонт",
+        actors: ["Том Хэнкс", "Майкл Кларк Дункан", "Дэвид Морс"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMTUxMzQyNjA5MF5BMl5BanBnXkFtZTYwOTU2NTY3._V1_FMjpg_UX1000_.jpg",
+        rating: 8.6,
+        description: "Надзиратель тюрьмы заводит необычную дружбу с приговоренным к смерти убийцей.",
+        upcoming: false
+    },
 
-    // User management
-    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
-    let users = JSON.parse(localStorage.getItem('users')) || [];
-    let userContent = JSON.parse(localStorage.getItem('userContent')) || {};
+    // СЕРИАЛЫ
+    {
+        id: 13,
+        title: "Игра Престолов",
+        originalTitle: "Game of Thrones",
+        type: "series",
+        genre: ["fantasy", "drama"],
+        year: 2011,
+        director: "Дэвид Бениофф",
+        actors: ["Эмилия Кларк", "Кит Харингтон", "Питер Динклэйдж"],
+        poster: "https://cdn1.ozone.ru/s3/multimedia-z/6729859727.jpg",
+        rating: 9.3,
+        description: "Эпическая сага о борьбе за Железный Трон Семи Королевств.",
+        upcoming: false
+    },
+    {
+        id: 14,
+        title: "Во все тяжкие",
+        originalTitle: "Breaking Bad",
+        type: "series",
+        genre: ["drama", "crime"],
+        year: 2008,
+        director: "Винс Гиллиган",
+        actors: ["Брайан Крэнстон", "Аарон Пол", "Анна Ганн"],
+        poster: "https://m.media-amazon.com/images/M/MV5BYmQ4YWMxYjUtNjZmYi00MDQ1LWFjMjMtNjA5ZDdiYjdiODU5XkEyXkFqcGdeQXVyMTMzNDExODE5._V1_FMjpg_UX1000_.jpg",
+        rating: 9.5,
+        description: "Учитель химии с раком легких начинает производить и продавать метамфетамин.",
+        upcoming: false
+    },
+    {
+        id: 15,
+        title: "Черное зеркало",
+        originalTitle: "Black Mirror",
+        type: "series",
+        genre: ["sci-fi", "drama"],
+        year: 2011,
+        director: "Чарли Брукер",
+        actors: ["Разные актеры в каждом эпизоде"],
+        poster: "https://m.media-amazon.com/images/M/MV5BYTM3YWVhMDMtNjczMy00NGEyLWJhZDctYjNhMTRkNDE0ZTI1XkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.8,
+        description: "Антология, исследующая темную сторону технологий и их влияние на общество.",
+        upcoming: false
+    },
+    {
+        id: 16,
+        title: "Очень странные дела",
+        originalTitle: "Stranger Things",
+        type: "series",
+        genre: ["sci-fi", "horror"],
+        year: 2016,
+        director: "Братья Даффер",
+        actors: ["Милли Бобби Браун", "Финн Вулфхард", "Дэвид Харбор"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMDZkYmVhNjMtNWU4MC00MDQxLWE3MjYtZGMzZWI1ZjhlOWJmXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.7,
+        description: "Группа детей сталкивается со сверхъестественными силами и секретными экспериментами.",
+        upcoming: false
+    },
+    {
+        id: 17,
+        title: "Друзья",
+        originalTitle: "Friends",
+        type: "series",
+        genre: ["comedy"],
+        year: 1994,
+        director: "Марта Кауфман",
+        actors: ["Дженнифер Энистон", "Кортни Кокс", "Мэттью Перри"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNDVkYjU0MzctMWRmZi00NTkxLTgwZWEtOWVhYjZlYjllYmU4XkEyXkFqcGdeQXVyNTA4NzY1MzY@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.9,
+        description: "Жизни шести друзей, живущих в Манхэттене, через их карьеры, отношения и комичные ситуации.",
+        upcoming: false
+    },
+    {
+        id: 18,
+        title: "Шерлок",
+        originalTitle: "Sherlock",
+        type: "series",
+        genre: ["drama", "crime", "mystery"],
+        year: 2010,
+        director: "Стивен Моффат",
+        actors: ["Бенедикт Камбербэтч", "Мартин Фриман", "Андрю Скотт"],
+        poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1629390/f28c1ea2-47b0-49d5-b11c-9608744f0233/300x450",
+        rating: 9.1,
+        description: "Современная адаптация знаменитых детективных историй о Шерлоке Холмсе.",
+        upcoming: false
+    },
+    {
+        id: 19,
+        title: "Клан Сопрано",
+        originalTitle: "The Sopranos",
+        type: "series",
+        genre: ["drama", "crime"],
+        year: 1999,
+        director: "Дэвид Чейз",
+        actors: ["Джеймс Гандольфини", "Лоррейн Бракко", "Эди Фалько"],
+        poster: "https://m.media-amazon.com/images/M/MV5BZGJjYzhjYTYtMDBjYy00OWU1LTg5OTYtNmYwOTZmZjE3ZDdhXkEyXkFqcGdeQXVyNTAyODkwOQ@@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.2,
+        description: "Нью-джерсийский босс мафии пытается балансировать между семьей и криминальным миром.",
+        upcoming: false
+    },
+    {
+        id: 20,
+        title: "Наследники",
+        originalTitle: "Succession",
+        type: "series",
+        genre: ["drama"],
+        year: 2018,
+        director: "Джесси Армстронг",
+        actors: ["Брайан Кокс", "Джереми Стронг", "Сара Снук"],
+        poster: "https://avatars.mds.yandex.net/get-ott/236744/2a0000019853e25cddea0c789aa386ee7bbd/300x450",
+        rating: 8.8,
+        description: "История борьбы за контроль над медиа-империей могущественной семьи.",
+        upcoming: false
+    },
+    {
+        id: 21,
+        title: "Корона",
+        originalTitle: "The Crown",
+        type: "series",
+        genre: ["drama", "history"],
+        year: 2016,
+        director: "Питер Морган",
+        actors: ["Клэр Фой", "Оливия Колман", "Мэтт Смит"],
+        poster: "https://m.media-amazon.com/images/M/MV5BZTEyNjBjYmYtYWYxYi00MmQyLThlYmItY2I4NzM1Mjg1MWYxXkEyXkFqcGdeQXVyMTU3ODI3MTk2._V1_FMjpg_UX1000_.jpg",
+        rating: 8.7,
+        description: "История правления королевы Елизаветы II и событий, сформировавших вторую половину XX века.",
+        upcoming: false
+    },
+    {
+        id: 22,
+        title: "Безумцы",
+        originalTitle: "Mad Men",
+        type: "series",
+        genre: ["drama"],
+        year: 2007,
+        director: "Мэттью Вайнер",
+        actors: ["Джон Хэмм", "Элизабет Мосс", "Кристина Хендрикс"],
+        poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1946459/6414cfec-dc2a-42c0-bae7-36e047415075/300x450",
+        rating: 8.6,
+        description: "Драма о нью-йоркском рекламном агентстве в 1960-х годах.",
+        upcoming: false
+    },
+    {
+        id: 23,
+        title: "Офис",
+        originalTitle: "The Office",
+        type: "series",
+        genre: ["comedy"],
+        year: 2005,
+        director: "Грег Дэниелс",
+        actors: ["Стив Карелл", "Джон Красински", "Дженна Фишер"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMDNkOTE4NDQtMTNmYi00MWE0LWE4ZTktYTc0NzhhNWIzNzJiXkEyXkFqcGdeQXVyMzQ2MDI5NjU@._V1_FMjpg_UX1000_.jpg",
+        rating: 9.0,
+        description: "Мокьюментари о повседневной жизни офисных работников в Скрэнтоне, Пенсильвания.",
+        upcoming: false
+    },
+    {
+        id: 24,
+        title: "Настоящий детектив",
+        originalTitle: "True Detective",
+        type: "series",
+        genre: ["drama", "crime"],
+        year: 2014,
+        director: "Ник Пиццолатто",
+        actors: ["Мэттью Макконахи", "Вуди Харрельсон", "Мишель Монаган"],
+        poster: "https://avatars.mds.yandex.net/get-ott/1672343/2a000001985404e90373feb95d2f940f3d17/300x450",
+        rating: 8.9,
+        description: "Полицейские детективы расследуют сатанинский культ в Луизиане.",
+        upcoming: false
+    },
 
-    // Check if PHP is available
-    let phpAvailable = false;
+    // МУЛЬТФИЛЬМЫ
+    {
+        id: 25,
+        title: "Король Лев",
+        originalTitle: "The Lion King",
+        type: "animation",
+        genre: ["animation", "drama"],
+        year: 1994,
+        director: "Роджер Аллерс",
+        actors: ["Мэттью Бродерик", "Джереми Айронс", "Джеймс Эрл Джонс"],
+        poster: "https://images.justwatch.com/poster/29885588/s718/the-lion-king.jpg",
+        rating: 8.5,
+        description: "История взросления львенка Симбы.",
+        upcoming: false
+    },
+    {
+        id: 26,
+        title: "Тайна Коко",
+        originalTitle: "Coco",
+        type: "animation",
+        genre: ["animation", "adventure"],
+        year: 2017,
+        director: "Ли Анкрич",
+        actors: ["Энтони Гонсалес", "Гаэль Гарсия Берналь", "Бенджамин Брэтт"],
+        poster: "https://m.media-amazon.com/images/M/MV5BYjQ5NjM0Y2YtNjZkNC00ZDhkLWJjMWItN2QyNzFkMDE3ZjAxXkEyXkFqcGdeQXVyODIxMzk5NjA@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.4,
+        description: "Мальчик попадает в Землю Мертвых и узнает историю своей семьи.",
+        upcoming: false
+    },
+    {
+        id: 27,
+        title: "Холодное сердце",
+        originalTitle: "Frozen",
+        type: "animation",
+        genre: ["animation", "fantasy"],
+        year: 2013,
+        director: "Крис Бак",
+        actors: ["Кристен Белл", "Идина Мензел", "Джонатан Грофф"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMTQ1MjQwMTE5OF5BMl5BanBnXkFtZTgwNjk3MTcyMDE@._V1_FMjpg_UX1000_.jpg",
+        rating: 7.4,
+        description: "Принцесса Анна отправляется в опасное путешествие, чтобы найти свою сестру Эльзу.",
+        upcoming: false
+    },
+    {
+        id: 28,
+        title: "ВАЛЛ-И",
+        originalTitle: "WALL-E",
+        type: "animation",
+        genre: ["animation", "sci-fi"],
+        year: 2008,
+        director: "Эндрю Стэнтон",
+        actors: ["Бен Бёртт", "Элисса Найт", "Джефф Гарлин"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.4,
+        description: "Робот-мусорщик влюбляется и отправляется в космическое приключение.",
+        upcoming: false
+    },
+    {
+        id: 29,
+        title: "Суперсемейка",
+        originalTitle: "The Incredibles",
+        type: "animation",
+        genre: ["animation", "action"],
+        year: 2004,
+        director: "Брэд Бёрд",
+        actors: ["Крэйг Т. Нельсон", "Холли Хантер", "Сэмюэл Л. Джексон"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMTY5OTU0OTc2NV5BMl5BanBnXkFtZTcwMzU4MDcyMQ@@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.0,
+        description: "Семья супергероев выходит из подполья, чтобы спасти мир.",
+        upcoming: false
+    },
+    {
+        id: 30,
+        title: "История игрушек",
+        originalTitle: "Toy Story",
+        type: "animation",
+        genre: ["animation", "comedy"],
+        year: 1995,
+        director: "Джон Лассетер",
+        actors: ["Том Хэнкс", "Тим Аллен", "Дон Риклз"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMDU2ZWJlMjktMTRhMy00ZTA5LWEzNDgtYmNmZTEwZTViZWJkXkEyXkFqcGdeQXVyNDQ2OTk4MzI@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.3,
+        description: "Игрушки оживают, когда людей нет рядом.",
+        upcoming: false
+    },
+    {
+        id: 31,
+        title: "Головоломка",
+        originalTitle: "Inside Out",
+        type: "animation",
+        genre: ["animation", "comedy"],
+        year: 2015,
+        director: "Пит Доктер",
+        actors: ["Эми Полер", "Билл Хейдер", "Льюис Блэк"],
+        poster: "https://m.media-amazon.com/images/M/MV5BOTgxMDQwMDk0OF5BMl5BanBnXkFtZTgwNjU5OTg2NDE@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.1,
+        description: "Эмоции внутри сознания девочки помогают ей справляться с переездом.",
+        upcoming: false
+    },
+    {
+        id: 32,
+        title: "Моана",
+        originalTitle: "Moana",
+        type: "animation",
+        genre: ["animation", "adventure"],
+        year: 2016,
+        director: "Рон Клементс",
+        actors: ["Аулии Кравальо", "Двейн Джонсон", "Рэйчел Хаус"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMjI4MzU5NTExNF5BMl5BanBnXkFtZTgwNzY1MTEwMDI@._V1_FMjpg_UX1000_.jpg",
+        rating: 7.6,
+        description: "Дочь вождя отправляется в опасное путешествие по океану.",
+        upcoming: false
+    },
+    {
+        id: 33,
+        title: "Зверополис",
+        originalTitle: "Zootopia",
+        type: "animation",
+        genre: ["animation", "comedy"],
+        year: 2016,
+        director: "Байрон Ховард",
+        actors: ["Джиннифер Гудвин", "Джейсон Бейтман", "Идрис Эльба"],
+        poster: "https://m.media-amazon.com/images/M/MV5BOTMyMjEyNzIzMV5BMl5BanBnXkFtZTgwNzIyNjU0NzE@._V1_FMjpg_UX1000_.jpg",
+        rating: 8.0,
+        description: "Крольчиха-полицейский и хитрый лис расследуют заговор в городе животных.",
+        upcoming: false
+    },
+    {
+        id: 34,
+        title: "Вверх",
+        originalTitle: "Up",
+        type: "animation",
+        genre: ["animation", "adventure"],
+        year: 2009,
+        director: "Пит Доктер",
+        actors: ["Эдвард Аснер", "Джордан Нагаи", "Кристофер Пламмер"],
+        poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/8d19eeb1-608b-4cdd-917e-b3a255471e2b/300x450",
+        rating: 8.2,
+        description: "78-летний старик отправляется в приключение, привязав к дому тысячи воздушных шаров.",
+        upcoming: false
+    },
+    {
+        id: 35,
+        title: "Ральф",
+        originalTitle: "Wreck-It Ralph",
+        type: "animation",
+        genre: ["animation", "comedy"],
+        year: 2012,
+        director: "Рич Мур",
+        actors: ["Джон Си Райли", "Джейн Линч", "Джек МакБрайер"],
+        poster: "https://m.media-amazon.com/images/M/MV5BNzMxNTExOTkyMF5BMl5BanBnXkFtZTcwMzEyNDc0OA@@._V1_FMjpg_UX1000_.jpg",
+        rating: 7.7,
+        description: "Злодей видеоигры хочет стать героем и отправляется в путешествие по аркадным играм.",
+        upcoming: false
+    },
+    {
+        id: 36,
+        title: "Труп невесты",
+        originalTitle: "Corpse Bride",
+        type: "animation",
+        genre: ["animation", "fantasy"],
+        year: 2005,
+        director: "Тим Бёртон",
+        actors: ["Джонни Депп", "Хелена Бонэм Картер", "Эмили Уотсон"],
+        poster: "https://m.media-amazon.com/images/M/MV5BMTk1MTY1NjU4MF5BMl5BanBnXkFtZTcwNjIzMTEzMw@@._V1_FMjpg_UX1000_.jpg",
+        rating: 7.3,
+        description: "Мужчина по ошибке женится на мертвой невесте и попадает в мир мертвых.",
+        upcoming: false
+    },
+
+    // БУДУЩИЕ РЕЛИЗЫ
+    {
+        id: 37,
+        title: "Человек-паук: Совершенно новый день",
+        originalTitle: "Spider-Man: Brand New Day",
+        type: "movie",
+        genre: ["action", "sci-fi"],
+        year: 2026,
+        director: "Дестин Дэниэл Креттон",
+        actors: ["Том Холланд", "Зендея", "Марк Руффало"],
+        poster: "https://avatars.mds.yandex.net/get-entity_search/127082/1157745852/S600xU_2x",
+        rating: null,
+        description: "Будущий американский художественный фильм режиссёра Дестина Дэниела Креттона с Томом Холландом в главной роли.",
+        upcoming: true
+    },
+    {
+        id: 38,
+        title: "Аватар 3",
+        originalTitle: "Avatar 3",
+        type: "movie",
+        genre: ["sci-fi", "action"],
+        year: 2027,
+        director: "Джеймс Кэмерон",
+        actors: ["Сэм Уортингтон", "Зои Салдана", "Сигурни Уивер"],
+        poster: "https://upload.wikimedia.org/wikipedia/ru/thumb/b/b4/%D0%90%D0%B2%D0%B0%D1%82%D0%B0%D1%80_%E2%80%94_%D0%9E%D0%B3%D0%BE%D0%BD%D1%8C_%D0%B8_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB.jpg/960px-%D0%90%D0%B2%D0%B0%D1%82%D0%B0%D1%80_%E2%80%94_%D0%9E%D0%B3%D0%BE%D0%BD%D1%8C_%D0%B8_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB.jpg",
+        rating: null,
+        description: "Продолжение эпической саги о Пандоре и народе Нави.",
+        upcoming: true
+    },
+    {
+        id: 39,
+        title: "Мстители: Секретные войны",
+        originalTitle: "Avengers: Secret Wars",
+        type: "movie",
+        genre: ["action", "sci-fi"],
+        year: 2027,
+        director: "Неизвестно",
+        actors: ["Роберт Дауни мл.", "Крис Эванс", "Скарлетт Йоханссон"],
+        poster: "https://static0.gamerantimages.com/wordpress/wp-content/uploads/sharedimages/2025/07/01688840_poster_w780.jpg?q=49&fit=contain&w=480&dpr=2",
+        rating: null,
+        description: "Новая глава в киновселенной Marvel, основанная на комиксах о Секретных войнах.",
+        upcoming: true
+    },
+    {
+        id: 40,
+        title: "Дюна: Часть третья",
+        originalTitle: "Dune: Part Three",
+        type: "movie",
+        genre: ["sci-fi", "drama"],
+        year: 2027,
+        director: "Дени Вильнёв",
+        actors: ["Тимоти Шаламе", "Зендея", "Ребекка Фергюсон"],
+        poster: "https://posterspy.com/wp-content/uploads/2025/08/dune3_deviant_diamonddead3.png",
+        rating: null,
+        description: "Завершение эпической трилогии по роману Фрэнка Герберта.",
+        upcoming: true
+    },
+    {
+        id: 41,
+        title: "Форсаж 11",
+        originalTitle: "Fast X: Part 2",
+        type: "movie",
+        genre: ["action"],
+        year: 2026,
+        director: "Луи Летерье",
+        actors: ["Вин Дизель", "Джейсон Стэйтем", "Мишель Родригес"],
+        poster: "https://static.kinoafisha.info/k/movie_posters/800x1200/upload/movie_posters/5/5/3/8371355/711313231686305631.jpg",
+        rating: null,
+        description: "Новая часть культовой франшизы о стритрейсерах.",
+        upcoming: true
+    },
+    {
+        id: 44,
+        title: "Холодное сердце 3",
+        originalTitle: "Frozen 3",
+        type: "animation",
+        genre: ["animation", "fantasy"],
+        year: 2027,
+        director: "Крис Бак",
+        actors: ["Кристен Белл", "Идина Мензел", "Джош Гад"],
+        poster: "https://i.pinimg.com/736x/f9/b0/84/f9b0842bef64fe1588bf874d3b75e45c.jpg",
+        rating: null,
+        description: "Продолжение приключений Анны и Эльзы в Эренделле.",
+        upcoming: true
+    },
+    {
+        id: 48,
+        title: "История игрушек 5",
+        originalTitle: "Toy Story 5",
+        type: "animation",
+        genre: ["animation", "comedy"],
+        year: 2026,
+        director: "Джош Кули",
+        actors: ["Том Хэнкс", "Тим Аллен"],
+        poster: "https://avatars.mds.yandex.net/i?id=582d0232fb86bda96a16970e7e97030bb557176e-5512684-images-thumbs&n=13",
+        rating: null,
+        description: "Новые приключения Вуди, Базза и их друзей-игрушек.",
+        upcoming: true
+    },
+    {
+        id: 49,
+        title: "Кейпоп-охотницы на демонов",
+        originalTitle: "The Croods: A New Age",
+        type: "animation",
+        genre: ["animation", "fantasy"],
+        year: 2025,
+        director: "Крис Аппельханс, Мэгги Кан",
+        actors: ["Арден Чо", "Мэй Хун", "Ю Джи-ён", "Дэниэл Дэ Ким"],
+        poster: "https://kinopoisk-ru.clstorage.net/b1G49f247/22e3ea61RW_j/_c2wzrnQTbzJrVDrVFRT8TOD-DqMkF7hwYwqzcQNkXx4eedW7mgr_WVujueJvq6boLaarqtiJzhuK6FPQeB6VqztgftYoIi9uZzVe_RUVxW2M8lL6fT6kBQ9P2hgDpIfWt8UNM1aydsCmvrDaHsrflSy2g4qR8b8PyyCjkPFHqJvzdFvTSGNjb49kMgkpRI3svOLro4wTDchTvmv1i5wbRr9xVYeaCkagBtaEK-LGt_UIxud2CXBnZ79MNsCNC4jbf1Tnq_wfb1-bYAKJSUyNfIyOf_egR91gy343nSNkywIf2SlnoooipH5CdMcCPq9tXKr_bs2Yj-c3FHYIWRPAazPMuzcEO2tfzwQCSa0sqcyEOstPGItFDIv6A-GPOGNiZ13lSyY6PlTCCsSTNra_Eci232odlE9jh_TWhF3nuN8HqGNb7PO3V-8EYkmBiIUwXDJzj6iHWcCHTuNh-5ijygsJpSc2Jor4sgq8g6ruS4lQ_ivu4QSrw9uEekjxW3Qn6wxHT_BnX3f78BYhxSj1RHAK60-Eh6mkm5JbdQu8T0JjYe1X1pLWPJqqpCcSau_JIK4bZr0E458PaFLAxVeU7wdUS0d4R79nDzxyKa1YkZCAsvffXEMJwBuSB43rPCcKK309GwqC9sRaItC_jkrL4VgmL36RPCsXs2QeMFk7QJMHIG_3kMf343ukZrU1HIW4MP63L5QfOUBL7istG0wzYmdl9WcCuv6gKm6M24J-74FALleWxbizYwu0frA1c0A_L0THzyhrQ8cfmPIFwUzBUEgq65PwL3F0S_IHJQuQn-q_CaHnBvKKAPaCZCeCjvP11MLb_jl8A-NH4GqcUduQy_8A47PQg5cf-2B6Bdm0UczcNjtXZIvtWGP2T1FzBGuGG4U1E77aiiQiBiSrTjKb7awyi6ZRCDsjT3RmKLVP7LP33OffwGMvU3f8VsVhDP2UGM4PV1xfVdDrIssFp_C72ufl5SNSPorgOiosV26ia2WUZjNK5dRfyxPEVhSlH2gjg3xfs2i7v1vz8DZdCVTZ1Gx6CwOQP6lMwwrLFRvM_xJ_ldkDOkJ67D4yQKNqPiMdSEo75g2UKxd7vOJQZWPsT-9AT4eEczO3k_j6sQFEOcT8io_fBGul-Be2u_3XZP_Wa31dZ16aQvwm5kAfuoK3kfiqf-q95DP3J2DC9AkHZBsbYM932A9vI-dggoW1mCX47Nb7f4SX8WQXko8JJzhD8gv1vWcSwu7QTv5Ev6p6v4nYyreaSVSnF9_Iikwxh8jDr6Db53hn26tz6OphJdxZXBACc08UWyUQC0bLWSvkz_6DKbUzilYy1KLKPAu2LscdiK5bCkXQX28LDPZM0e8swzcga-dwY3tDV7yqNd2Q1XzMMoffEItRbF8a3-mfBDeaF90xyxoyckTChtg_xl5njQy6M5qdYLtXM9TKQN074ONjWKvXEJuvFzP88tGNQNVEBNpjGySf4VznFjfB-2wbHjuR3dsKzqLAqu5cwwa2bz08_ueWhXS7-xdEbsTlP_g372A_SwyLS6fvFArRUSxNwHR-51u842XMJwYT6as4X-Ljce2Hxo76tBra3FP6Iiu1GGbzPpE8l2cTaAK0oc9sZ5NUS7PQ-3f3NyzWqZFckVhMrpcrpNflSC-iY0ljeEM6E11ZE0bWXngy3qBPstazgSDO64aBCE9rEzhKQKHLnJ8HRKe3UAOvZ5MgMsmZrNFsiM53XyAH1QgPTtOZz3DL4hddIV_Gjr440mo8K75S022M6mua8cCP5xtsagD5v-g_P6zj83h3VzNnDHbNmaQVTAD-F8Poly0E47onQetI94IHwT1Dov4C9Pqu4EdydvNhoKqjbnWYM8OPvOIMMc80s_NMP7Ok87evwzw6oaFERRT8VuNDAJspeJPqN42nYCsyB-GVXwKe0uCqhjibigb_DaTea4IVxDd3j0TqCLX_DGebVLNfhD_735-Qpj3lwCFsYPZbx6xfKZgHHrONz3BnSnsp1be2gkroJiKEE-5-O4FQ5oPKBXhXj1NEGsh1W0Brs0RP94R_l9P75DIlwSylROz-v6v0w2UAY_478Q_Ad2orRVGHInZujCo2YA-iViMFqC7zAkl01_ObgMYINX_so2v0K690vx8zkwCSheW0oeDk1rtPoOtxdAM6n3V3nP_C1-XFr8p2-vDWQqAjBl7_bTRWlxZp2FtzI5T6iKXryDtHRFsjwDPPR_sQaq0lnNlAjGJvf_RrxWTfEi8VJ8gvFp8J1cNCgvpEXgrY4zpq5-UU6i-SVRC7HytUxlhdF6yvJ7DXW5wHV9MPJB7l0WQh6LD-xy-kpznYr_a39XOQEzKHfamnXi7mfDK-WEcuOh-x9Earjjn4w_OH7HpYaVMcL0uMVzcAi7db9xyKISE8MTxcLlOnrMsBUMO-U5kX7NvKA1lVQwqCwuxKuiBfYvrPgVRq9yZBtIuX29BKdNUPgNOfDFdrWA83Z3s0lk3lkMlMlDpzS3in2ZALOrPd68DvcvMJbVN-wu4M3r78KwJ-Y2VY2hsKWTxjp1fYxlRF_whzZ9Dj08Tr96vDhCZhwagJZICCS4fYxwEUj0ZbeVN0m5b_bamnvopiYFI2_F-eWs99rOpjxmm0v5fLtMrINUs4N0ss54v4s6NzZ3ji0TUUFVTobj9fGMNVFCd205F_xL-2Z5V1vzpCruyCynijOsbPZSzGZ07hSJ_ng8A6oNVr9BNr-Gv_bGsnR4-o3lnBHJX8hN6Hq4ArJdAvqrt5a8hTjjv5ubcW8j6E0j7gS6LyrzG04neW-eSPiwfshggtjxjXG-BzqyR3L7ObKA65xVx55PQ-w6_cl70Uq4KPaetUM-IvVSkHkj5eMNquqENqvj-pcOLjqpHkJwdDfMK4zW8QO_fwP29k_yf7QzQOyb3QJejArpuDJLfxwKfqrxkDAO9C0wHVB0aaMkC2Mvyv8vKzuYieMyrxtNPM",
+        rating: 7.8,
+        description: "С древних времён девушки с необычными голосами охраняют людей от демонов: пением устанавливают защитный барьер, чтобы зло не проникло в наш мир. Такова миссия трёх участниц женской кей-поп-группы Huntrix, и они с ней успешно справлялись, пока их фанатов не начала переманивать мужская — команда коварных демонов, прикидывающихся симпатичными парнями.",
+        upcoming: false,
+    },
+    {
+        id: 50,
+        title: "Кот в сапогах 2: Последнее желание",
+        originalTitle: "Puss in Boots: The Last Wish",
+        type: "animation",
+        genre: ["animation", "adventure"],
+        year: 2022,
+        director: "Джоэль Кроуфорд, Хануэль Меркадо",
+        actors: ["Антонио Бандерас", "Флоренс Пью", "Рэй Уинстон"],
+        poster: "https://kinopoisk-ru.clstorage.net/b1G49f247/22e3ea61RW_j/_c2wzrnQTbzJrVDrVFRT8TOD-DqMkF7hwYwqzcQNkXx4eedW7mgr_WU-vrcp_p76QVZK25ti9ygKrzT_UZGrxtno5T-Ytb3pLQz1m4QBdwBGZoxOGBU6oBC5_3g2_pP_Wu7FNRzqKTtxCvrG_CsLDkVDKm-Lw5M8TYyFeDHVXwCs_SEvnCDtvowc82sFBEAUQ0F5jKyjnZVjfzjOFhzhv3g_p-YuCui58KopAQwaqo7Ugrmd6cTynZw-0DnA5d4CnH_QzU3Q3X7cDDFqhSRCVILzKNwd8N83AH5JbLX_oK36nlRmzAt4qBL56rKP-sjvhTLZ_vpnUJ-9X9MakIT8w64eor6tQM1_jZwyaRSk0JSgIfo-_sK-hgJumJ4EjQEsGI1k1N7LC2rj2yviXdqJHdVCWe26VFKNft1RKoNVHhN_jcMNDmO9Xw2dsmmmNGNnwAMZPD7yzbYwvRqf1g4DjancZWSeudnbI9rLoCy5W3-0YYv-SBfADA8f4hgxpi3wzR1TXXwwHd9eTGPItLWit3DhejyO8QwmQ8_6zBadsawIfUSnHGiqy4FaqTLOq8p-dSFJ3zgW4X9cr0A44ZWu03x9Y39cs52cjX3z6RV0MeSyAQh_7eONtEPOiS-UnBCNKA4FlGwoKSiDe3tQvita35cBmb-I9cNdrJ5z-pAm_yN9rfG8_rK_jV8doZt0ZGFGczALvMyTT7UCPjusVVxBLBhtJGRMyAi5QkoKwI77y1_3IHoe2ueij0_f8fshBv2T3D9RXhwAbxzP7_NYpSVy55BheU1cUm9lAk6LjBYu8w953HZkXenaOjH5qTCNO7qNpJJLvSn1YI5-j6FKs6W-QJ0vwK3_ozx_XA3TWMbHMJXAEjpfDsAf1aJfql30fSK96-4ltr1J2qlj6KsDv8oa7EdTCtyIJYOOXN-TmSH0T6C-X9EdvCHdTW59YFokJYH20_LqX-2S_feBDbsOp65jzhptZXUO2dm5A1iI8z2J2MymAeluW1QQLy4fU2lgtl3hbN0wrx9DnW9-TOI7hUUQ9wEi-wzcEQ-HIa27TFdfcOx7rZX0ryoZiRM5OyMv-Pkv1rHL3fpVw16P_YJ6YURMUNwtcHysYa7e_m_Ri6UGkLVC4Oh-jUE9VHNceO9l_3P8KA-EZTxK-clwaTnQbQqrHRUw2-87laDf_I0A69DWbQMMr3O93ZDcjywOMVl2duBFA5E6_I6wbyRzzKs8pI2DbaosBGQNKEl40AkrUC7qi32Us_os6VfzXB4sIgsy1N5h368h_1wyDq1-L5LLN2cS1vDDGj7Ngz70AJ26fJf_s1-JXCU2b3s5a2DYyYBfu2ks1SBIbNtEEr9NPdIIs3dOY72t4f98II0N736TmNZVIlWAAMh-3sLvBVHt6L5EfFLN2o421C7qOyrh61lRnnnrbsVx6i-5h4Jfrl0iOIAkfuLsTuE-_8PcXH5_8AmVFSK2o6Nbbg6QL8ex3kgf1dzg3Wu9hpRtGXk7QElKop3Zya4EYrof2deA7zwfsChgNB2w3KyzTo-ATp8N3BAK5KdAp2ExSmxvYj2EsZ7YvpSN8y4IPUfnXBgY6YCbSOFviNuOlgLov4j3Mp8srgHpc_ZM8Sx9YK3-QL_cbT9h6eVkMseCcIusD7A_lJMPGj21jYBNyI-VtV16i9kgiriQTFq7XnSiil_IJFKvLe8iOXPljxN8PtC__aPdnv0M8GnGpTIUk_MKfhzw_pQQvdl_Ba-jLdiOdIdcGQraoljJAH5LOOzEMIouCwdQnwy_ozgSNF2Tn5_Br1xwPM0tveB5xoYilrMyiA0-sx6no24KH5VPUq2a_gT2zdv56gFLuLNO27jcdTOp_BploA1f_YMLM_cvoKwcsKwuY76_vXzRySUHY_VBkVoOnoMPVmIuSS6l7CBtmnykhExYubtB6NvArxuJbGTgik2bFbLdXB2jGSM3zPEMfoMcrVKPfs_Oo7g3FvIXMxO4HC2TDNQx_FkvBa0RjGldpyacKtmZc3op4T74m1-0Aytt2eQxPiweYBohpvzBrD1xvKxTP09eHPPYpKTitQMwKa1P4j61on543AdtUQ0o77fkz_pICUMpuZAOWPlMVyLoTOnWMM0PDRMbITRP4s784N9vURzO_Y5xWDbE8CUjkDo8H0JvZCFs6s3mH3Ou2m3nR2_4Gfqy-rkinnuI7ibDeBxrZALP713hGWNk3YJ8PSLtvWJdH13Nkfs2ZRKkgUNq_U1AvydRzitMp0ww__ndpvVMKBsok9taIm6r6s6kMZoMmEeDf8xdElqAlU_T_-8TDM2wP0yNHEDY5YbwBHMxy7wOc03WklxIzfYswG-YDFdlPphrySEJWLI_6AudJoOKfSvmYM1-v-JaUYeN0k8dEr6_g71vbf4TyyTms1fAc5mcL8Ov9yN_2Xxn3-ONiJ-k9Gwo-YjBGLjTDOtLX6Yy-NzK10FcDk8i6KD1_iEdHRPP3ZG9nV1eYng2VVKU4CMaL35wzPQBbFhvl28xbknfRLW9KEoKkQvJAo75-M-U8UhsqPThnj5tEmrjN9yi_m_BLa4Cvq-_nKLIprZSNLLD-R3_867mEJ_6_XW-4v54TFdmvAp7uKMryND-a0isRDCrXGrXkVxP3SAbIecdsk2f0E1fY-3NLG-wC3RGIvURcip-_-L-5LBd2V3HfnJ8G68nBK8pSYvg2dsibBtIzkSAuX5JJxCdbg7huKFkLSLOzeGfDAH9Ho8vQiikZCBUo7DJrJxDPfSTLHr9l03CnWocFyQd6wgqowu4gAzKyZwkEPoeK5dRL368ExtC954zDq2Azixx3s7dLAGotWeQNWAx2b3usV7mg4yqv5U8Qy04rlXmDtqK-oFKmKMt-Iv_NBKq74uV8x5s_QHYwXe9gL7ss98uUf_tvVwAaVdW4AWycLkODjBttrIsK3w0bzGuyf2l5VxLOzszO8sRTMq7vNXh6O4K1iA94",
+        rating: 8.1,
+        description: "Промотав восемь жизней из девяти и до смерти испугавшись пришедшего за ним волка-охотника за головами, Кот в сапогах внимает совету врача и заселяется в дом местной кошатницы. Там он смиряется с установленными порядками, отращивает бороду и теряет тягу к подвигам и приключениям, но только до тех пор, пока не узнаёт о волшебной карте, которая указывает путь к где-то упавшей Звезде желаний. Кот в сапогах твёрдо решает отыскать Звезду, чтобы вернуть свои жизни, и в компании притворявшегося кошачьим пёсика отправляется красть карту у известного коллекционера волшебных предметов Джека Хорнера.",
+        upcoming: false,
+    },
+    {
+        id: 51,
+        title: "Город героев",
+        originalTitle: "Big Hero",
+        type: "animation",
+        genre: ["animation", "adventure"],
+        year: 2014,
+        director: "Дон Холл, Крис Уильямс",
+        actors: ["Райан Поттер", "ТиДжей Миллер"],
+        poster: "https://kinopoisk-ru.clstorage.net/b1G49f247/22e3ea61RW_j/_c2wzrnQTbzJrVDrVFRT8TOD-DqMkF7hwYwqzcQNkXx4eedW7mgr_WVu7peJrg7qRAZaqytHMigarxTvYeGrxunI1ToYRcjJLRyVy_FRR3WDBjw7WBU6oBC5_3g2_pP_Wu7FNRzqKTtxCvrG_CsLDkVDKm-Lw5M8TYyFeDHVXwCs_SEvnCDtvowc82sFBEAUQ0F5jKyjnZVjfzjOFhzhv3g_p-YuCui58KopAQwaqo7Ugrmd6cTynZw-0DnA5d4CnH_QzU3Q3X7cDDFqhSRCVILzKNwd8N83AH5JbLX_oK36nlRmzAt4qBL56rKP-sjvhTLZ_vpnUJ-9X9MakIT8w64eor6tQM1_jZwyaRSk0JSgIfo-_sK-hgJumJ4EjQEsGI1k1N7LC2rj2yviXdqJHdVCWe26VFKNft1RKoNVHhN_jcMNDmO9Xw2dsmmmNGNnwAMZPD7yzbYwvRqf1g4DjancZWSeudnbI9rLoCy5W3-0YYv-SBfADA8f4hgxpi3wzR1TXXwwHd9eTGPItLWit3DhejyO8QwmQ8_6zBadsawIfUSnHGiqy4FaqTLOq8p-dSFJ3zgW4X9cr0A44ZWu03x9Y39cs52cjX3z6RV0MeSyAQh_7eONtEPOiS-UnBCNKA4FlGwoKSiDe3tQvita35cBmb-I9cNdrJ5z-pAm_yN9rfG8_rK_jV8doZt0ZGFGczALvMyTT7UCPjusVVxBLBhtJGRMyAi5QkoKwI77y1_3IHoe2ueij0_f8fshBv2T3D9RXhwAbxzP7_NYpSVy55BheU1cUm9lAk6LjBYu8w953HZkXenaOjH5qTCNO7qNpJJLvSn1YI5-j6FKs6W-QJ0vwK3_ozx_XA3TWMbHMJXAEjpfDsAf1aJfql30fSK96-4ltr1J2qlj6KsDv8oa7EdTCtyIJYOOXN-TmSH0T6C-X9EdvCHdTW59YFokJYH20_LqX-2S_feBDbsOp65jzhptZXUO2dm5A1iI8z2J2MymAeluW1QQLy4fU2lgtl3hbN0wrx9DnW9-TOI7hUUQ9wEi-wzcEQ-HIa27TFdfcOx7rZX0ryoZiRM5OyMv-Pkv1rHL3fpVw16P_YJ6YURMUNwtcHysYa7e_m_Ri6UGkLVC4Oh-jUE9VHNceO9l_3P8KA-EZTxK-clwaTnQbQqrHRUw2-87laDf_I0A69DWbQMMr3O93ZDcjywOMVl2duBFA5E6_I6wbyRzzKs8pI2DbaosBGQNKEl40AkrUC7qi32Us_os6VfzXB4sIgsy1N5h368h_1wyDq1-L5LLN2cS1vDDGj7Ngz70AJ26fJf_s1-JXCU2b3s5a2DYyYBfu2ks1SBIbNtEEr9NPdIIs3dOY72t4f98II0N736TmNZVIlWAAMh-3sLvBVHt6L5EfFLN2o421C7qOyrh61lRnnnrbsVx6i-5h4Jfrl0iOIAkfuLsTuE-_8PcXH5_8AmVFSK2o6Nbbg6QL8ex3kgf1dzg3Wu9hpRtGXk7QElKop3Zya4EYrof2deA7zwfsChgNB2w3KyzTo-ATp8N3BAK5KdAp2ExSmxvYj2EsZ7YvpSN8y4IPUfnXBgY6YCbSOFviNuOlgLov4j3Mp8srgHpc_ZM8Sx9YK3-QL_cbT9h6eVkMseCcIusD7A_lJMPGj21jYBNyI-VtV16i9kgiriQTFq7XnSiil_IJFKvLe8iOXPljxN8PtC__aPdnv0M8GnGpTIUk_MKfhzw_pQQvdl_Ba-jLdiOdIdcGQraoljJAH5LOOzEMIouCwdQnwy_ozgSNF2Tn5_Br1xwPM0tveB5xoYilrMyiA0-sx6no24KH5VPUq2a_gT2zdv56gFLuLNO27jcdTOp_BploA1f_YMLM_cvoKwcsKwuY76_vXzRySUHY_VBkVoOnoMPVmIuSS6l7CBtmnykhExYubtB6NvArxuJbGTgik2bFbLdXB2jGSM3zPEMfoMcrVKPfs_Oo7g3FvIXMxO4HC2TDNQx_FkvBa0RjGldpyacKtmZc3op4T74m1-0Aytt2eQxPiweYBohpvzBrD1xvKxTP09eHPPYpKTitQMwKa1P4j61on543AdtUQ0o77fkz_pICUMpuZAOWPlMVyLoTOnWMM0PDRMbITRP4s784N9vURzO_Y5xWDbE8CUjkDo8H0JvZCFs6s3mH3Ou2m3nR2_4Gfqy-rkinnuI7ibDeBxrZALP713hGWNk3YJ8PSLtvWJdH13Nkfs2ZRKkgUNq_U1AvydRzitMp0ww__ndpvVMKBsok9taIm6r6s6kMZoMmEeDf8xdElqAlU_T_-8TDM2wP0yNHEDY5YbwBHMxy7wOc03WklxIzfYswG-YDFdlPphrySEJWLI_6AudJoOKfSvmYM1-v-JaUYeN0k8dEr6_g71vbf4TyyTms1fAc5mcL8Ov9yN_2Xxn3-ONiJ-k9Gwo-YjBGLjTDOtLX6Yy-NzK10FcDk8i6KD1_iEdHRPP3ZG9nV1eYng2VVKU4CMaL35wzPQBbFhvl28xbknfRLW9KEoKkQvJAo75-M-U8UhsqPThnj5tEmrjN9yi_m_BLa4Cvq-_nKLIprZSNLLD-R3_867mEJ_6_XW-4v54TFdmvAp7uKMryND-a0isRDCrXGrXkVxP3SAbIecdsk2f0E1fY-3NLG-wC3RGIvURcip-_-L-5LBd2V3HfnJ8G68nBK8pSYvg2dsibBtIzkSAuX5JJxCdbg7huKFkLSLOzeGfDAH9Ho8vQiikZCBUo7DJrJxDPfSTLHr9l03CnWocFyQd6wgqowu4gAzKyZwkEPoeK5dRL368ExtC954zDq2Azixx3s7dLAGotWeQNWAx2b3usV7mg4yqv5U8Qy04rlXmDtqK-oFKmKMt-Iv_NBKq74uV8x5s_QHYwXe9gL7ss98uUf_tvVwAaVdW4AWycLkODjBttrIsK3w0bzGuyf2l5VxLOzszO8sRTMq7vNXh6O4K1iA94",
+        rating: 8.0,
+        description: "Юный Хиро Хамада — прирожденный изобретатель и гений конструирования роботов. Вместе со старшим братом Тадаши они воплощают в жизнь самые передовые идеи в Техническом университете города будущего Сан-Франсокио. После серии загадочных событий друзья оказываются в центре коварного заговора. Отчаявшись, Хиро решает использовать веселого и добродушного экспериментального робота Бэймакса, перепрограммировав его в неуязвимую боевую машину.",
+        upcoming: false,
+    }
+];
+
+    let currentUser = null;
+    let phpAvailable = true;
 
     // Initialize the application
     document.addEventListener('DOMContentLoaded', function() {
-        initializeApp();
-        setupEventListeners();
-        loadContent();
-        updateAuthUI();
-    });
+    initializeApp(); // Это теперь устанавливает язык и тему ДО всего
+    setupEventListeners();
+    loadContent();
+});
 
     function initializeApp() {
+        // Проверяем авторизацию через PHP
+        checkAuthStatus();
+        
         // Load saved theme and language
         const savedTheme = localStorage.getItem('theme') || 'light';
         const savedLang = localStorage.getItem('language') || 'ru';
         
         setTheme(savedTheme);
         setLanguage(savedLang);
+        
+        updateAuthUI();
+    }
+    async function checkAuthStatus() {
+        try {
+            const response = await fetch('auth.php?action=check');
+            if (response.ok) {
+                const result = await response.json();
+                if (result.success && result.user) {
+                    currentUser = result.user;
+                    updateAuthUI();
+                }
+            }
+        } catch (error) {
+            console.log('PHP server not available');
+            phpAvailable = false;
+        }
     }
 
     function setupEventListeners() {
-        // Navigation
+        // Navigation (без изменений)
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -839,7 +1926,6 @@
         const identifier = document.getElementById('loginIdentifier').value;
         const password = document.getElementById('loginPassword').value;
 
-        // First try PHP backend
         try {
             const response = await fetch('auth.php', {
                 method: 'POST',
@@ -853,41 +1939,23 @@
                 const result = await response.json();
                 if (result.success) {
                     currentUser = result.user;
-                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
-                    phpAvailable = true;
+                    showNotification('Вход выполнен успешно!', 'success');
+                    updateAuthUI();
+                    closeAuthModal();
+                    
+                    // Обновляем контент пользователя если находимся в соответствующем разделе
+                    if (document.getElementById('my-content')?.classList.contains('active')) {
+                        loadUserContent();
+                    }
                 } else {
-                    throw new Error(result.message);
+                    showNotification(result.message, 'error');
                 }
             } else {
-                throw new Error('PHP server not available');
+                throw new Error('Server error');
             }
         } catch (error) {
-            // Fallback to localStorage authentication
-            console.log('PHP not available, using localStorage fallback:', error.message);
-            const user = users.find(u => 
-                (u.email === identifier || u.username === identifier) && u.password === password
-            );
-
-            if (user) {
-                currentUser = user;
-                localStorage.setItem('currentUser', JSON.stringify(currentUser));
-                showNotification('Вход выполнен успешно! (localStorage)', 'success');
-            } else {
-                showNotification('Неверные учетные данные!', 'error');
-                return;
-            }
-        }
-
-        // Initialize user content if not exists
-        if (!userContent[currentUser.id]) {
-            userContent[currentUser.id] = { watched: [], watchlist: [], favorites: [] };
-            localStorage.setItem('userContent', JSON.stringify(userContent));
-        }
-        
-        updateAuthUI();
-        closeAuthModal();
-        if (phpAvailable) {
-            showNotification('Вход выполнен успешно! (PHP)', 'success');
+            console.error('Login error:', error);
+            showNotification('Ошибка соединения с сервером', 'error');
         }
     }
 
@@ -909,7 +1977,6 @@
             return;
         }
 
-        // First try PHP backend
         try {
             const response = await fetch('auth.php', {
                 method: 'POST',
@@ -922,83 +1989,69 @@
             if (response.ok) {
                 const result = await response.json();
                 if (result.success) {
-                    showNotification('Регистрация завершена успешно! Теперь вы можете войти. (PHP)', 'success');
+                    showNotification('Регистрация завершена успешно! Теперь вы можете войти.', 'success');
                     switchAuthTab('login');
                     document.getElementById('registerForm').reset();
-                    phpAvailable = true;
-                    return;
                 } else {
-                    throw new Error(result.message);
+                    showNotification(result.message, 'error');
                 }
             } else {
-                throw new Error('PHP server not available');
+                throw new Error('Server error');
             }
         } catch (error) {
-            // Fallback to localStorage registration
-            console.log('PHP not available, using localStorage fallback:', error.message);
-            
-            if (users.find(u => u.email === email)) {
-                showNotification('Пользователь с таким email уже существует!', 'error');
-                return;
-            }
-
-            if (users.find(u => u.username === username)) {
-                showNotification('Пользователь с таким логином уже существует!', 'error');
-                return;
-            }
-
-            const newUser = {
-                id: Date.now(),
-                username: username,
-                email: email,
-                phone: phone,
-                password: password, // In real app, this should be hashed
-                created_at: new Date().toISOString()
-            };
-
-            users.push(newUser);
-            localStorage.setItem('users', JSON.stringify(users));
-            
-            userContent[newUser.id] = { watched: [], watchlist: [], favorites: [] };
-            localStorage.setItem('userContent', JSON.stringify(userContent));
-
-            showNotification('Регистрация завершена успешно! Теперь вы можете войти. (localStorage)', 'success');
-            switchAuthTab('login');
-            document.getElementById('registerForm').reset();
+            console.error('Registration error:', error);
+            showNotification('Ошибка соединения с сервером', 'error');
         }
     }
 
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('currentUser');
-        updateAuthUI();
-        showNotification('Вы вышли из аккаунта', 'info');
+    async function logout() {
+        try {
+            const response = await fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=logout'
+            });
+
+            currentUser = null;
+            updateAuthUI();
+            showNotification('Вы вышли из аккаунта', 'info');
+            
+            // Если находимся в разделе "Мой контент", переключаемся на поиск
+            if (document.getElementById('my-content')?.classList.contains('active')) {
+                switchSection('discover');
+            }
+        } catch (error) {
+            console.error('Logout error:', error);
+            currentUser = null;
+            updateAuthUI();
+            showNotification('Вы вышли из аккаунта', 'info');
+        }
     }
 
     function updateAuthUI() {
         const loginBtn = document.getElementById('loginBtn');
         const registerBtn = document.getElementById('registerBtn');
         const authButtons = document.querySelector('.auth-buttons');
+        const lang = localStorage.getItem('language') || 'ru';
+        const t = translations[lang];
 
         if (currentUser) {
             loginBtn.style.display = 'none';
             registerBtn.style.display = 'none';
             
-            // Create user info element if not exists
             let userInfo = authButtons.querySelector('.user-info');
             if (!userInfo) {
                 userInfo = document.createElement('span');
                 userInfo.className = 'user-info';
-                userInfo.innerHTML = `Добро пожаловать, <strong>${currentUser.username}</strong>!`;
                 authButtons.appendChild(userInfo);
-            } else {
-                userInfo.innerHTML = `Добро пожаловать, <strong>${currentUser.username}</strong>!`;
             }
+            userInfo.innerHTML = `${t.welcome}, <strong>${currentUser.username}</strong>!`;
         } else {
             loginBtn.style.display = 'inline-block';
             registerBtn.style.display = 'inline-block';
             
-            // Remove user info if exists
             const userInfo = authButtons.querySelector('.user-info');
             if (userInfo) {
                 userInfo.remove();
@@ -1032,30 +2085,43 @@
         });
     }
 
-    function loadUserContent() {
+    async function loadUserContent() {
         const grid = document.getElementById('myContentGrid');
         if (!grid) return;
         
         if (!currentUser) {
-            grid.innerHTML = '<p style="text-align: center; padding: 2rem;">Войдите в аккаунт чтобы увидеть ваш контент</p>';
+            grid.innerHTML = `<p style="text-align: center; padding: 2rem;">${getTranslation('noUserContent')}</p>`;
             return;
         }
 
-        const userData = userContent[currentUser.id] || { watched: [], watchlist: [], favorites: [] };
-        
-        // Update counts
-        const watchedCount = document.getElementById('watchedCount');
-        const watchlistCount = document.getElementById('watchlistCount');
-        const favoritesCount = document.getElementById('favoritesCount');
-        
-        if (watchedCount) watchedCount.textContent = userData.watched.length;
-        if (watchlistCount) watchlistCount.textContent = userData.watchlist.length;
-        if (favoritesCount) favoritesCount.textContent = userData.favorites.length;
+        try {
+            // Загружаем данные пользователя
+            const response = await fetch(`user_content.php?user_id=${currentUser.id}`);
+            if (response.ok) {
+                const userData = await response.json();
+                
+                // Update counts
+                const watchedCount = document.getElementById('watchedCount');
+                const watchlistCount = document.getElementById('watchlistCount');
+                const favoritesCount = document.getElementById('favoritesCount');
+                
+                if (watchedCount) watchedCount.textContent = userData.watched.length;
+                if (watchlistCount) watchlistCount.textContent = userData.watchlist.length;
+                if (favoritesCount) favoritesCount.textContent = userData.favorites.length;
 
-        switchContentTab('watched');
+                switchContentTab('watched');
+                
+                setTimeout(updateContentCardsLanguage, 0);
+            } else {
+                throw new Error('Failed to load user content');
+            }
+        } catch (error) {
+            console.error('Error loading user content:', error);
+            grid.innerHTML = '<p style="text-align: center; padding: 2rem;">Ошибка загрузки данных</p>';
+        }
     }
 
-    function switchContentTab(tab) {
+    async function switchContentTab(tab) {
         document.querySelectorAll('.content-tab').forEach(t => {
             t.classList.remove('active');
         });
@@ -1071,115 +2137,136 @@
         grid.innerHTML = '';
 
         if (currentUser) {
-            const userData = userContent[currentUser.id] || { watched: [], watchlist: [], favorites: [] };
-            const contentIds = userData[tab];
-            
-            if (contentIds.length === 0) {
-                grid.innerHTML = `<p style="text-align: center; padding: 2rem;">У вас пока нет контента в "${getTranslation(tab)}"</p>`;
-                return;
-            }
+            try {
+                const response = await fetch(`user_content.php?user_id=${currentUser.id}`);
+                if (response.ok) {
+                    const userData = await response.json();
+                    const contentIds = userData[tab];
+                    
+                    if (contentIds.length === 0) {
+                        grid.innerHTML = `<p style="text-align: center; padding: 2rem;">${getTranslation('emptyList')} "${getTranslation(tab)}"</p>`;
+                        return;
+                    }
 
-            contentIds.forEach(contentId => {
-                const content = contentDatabase.find(c => c.id === contentId);
-                if (content) {
-                    grid.appendChild(createContentCard(content, true));
+                    contentIds.forEach(contentId => {
+                        const content = contentDatabase.find(c => c.id === contentId);
+                        if (content) {
+                            grid.appendChild(createContentCard(content, true));
+                        }
+                    });
+                    
+                    setTimeout(updateContentCardsLanguage, 0);
+                } else {
+                    throw new Error('Failed to load user content');
                 }
-            });
+            } catch (error) {
+                console.error('Error loading user content:', error);
+                grid.innerHTML = '<p style="text-align: center; padding: 2rem;">Ошибка загрузки данных</p>';
+            }
         }
     }
 
     function createContentCard(content, inLibrary = false) {
-        const card = document.createElement('div');
-        card.className = 'content-card';
-        card.innerHTML = `
-            <img src="${content.poster}" alt="${content.title}" class="content-poster" onerror="this.src='https://via.placeholder.com/300x450/666666/ffffff?text=No+Image'">
-            <div class="content-info">
-                <h3 class="content-title">${content.title}</h3>
-                <div class="content-meta">
-                    ${content.year} • ${content.type === 'movie' ? 'Фильм' : 
-                     content.type === 'series' ? 'Сериал' : 'Мультфильм'}
-                    ${content.rating ? ` • ⭐ ${content.rating}` : ''}
-                </div>
-                <div class="content-actions">
-                    <button class="action-btn watch-btn" data-id="${content.id}" title="${inLibrary ? 'Убрать из просмотренных' : 'Отметить как просмотренное'}">👁️</button>
-                    <button class="action-btn watchlist-btn" data-id="${content.id}" title="${inLibrary ? 'Убрать из желаемого' : 'Добавить в желаемое'}">➕</button>
-                    <button class="action-btn favorite-btn" data-id="${content.id}" title="${inLibrary ? 'Убрать из избранного' : 'Добавить в избранное'}">❤️</button>
-                </div>
+    const lang = localStorage.getItem('language') || 'ru';
+    const t = translations[lang];
+    
+    const card = document.createElement('div');
+    card.className = 'content-card';
+    
+    const typeText = content.type === 'movie' ? t.movie : 
+                   content.type === 'series' ? t.series : t.animation;
+    
+    const watchTitle = inLibrary ? t.removeWatched : t.markWatched;
+    const watchlistTitle = inLibrary ? t.removeWatchlist : t.addWatchlist;
+    const favoriteTitle = inLibrary ? t.removeFavorite : t.addFavorite;
+    
+    card.innerHTML = `
+        <img src="${content.poster}" alt="${content.title}" class="content-poster" onerror="this.src='https://via.placeholder.com/300x450/666666/ffffff?text=No+Image'">
+        <div class="content-info">
+            <h3 class="content-title">${content.title}</h3>
+            <div class="content-meta">
+                ${content.year} • ${typeText}
+                ${content.rating ? ` • ⭐ ${content.rating}` : ''}
             </div>
-        `;
+            <div class="content-actions">
+                <button class="action-btn watch-btn" data-id="${content.id}" title="${watchTitle}">👁️</button>
+                <button class="action-btn watchlist-btn" data-id="${content.id}" title="${watchlistTitle}">➕</button>
+                <button class="action-btn favorite-btn" data-id="${content.id}" title="${favoriteTitle}">❤️</button>
+            </div>
+        </div>
+    `;
 
-        if (inLibrary && currentUser) {
-            const userData = userContent[currentUser.id];
-            if (userData.watched.includes(content.id)) {
-                card.querySelector('.watch-btn').classList.add('active');
-            }
-            if (userData.watchlist.includes(content.id)) {
-                card.querySelector('.watchlist-btn').classList.add('active');
-            }
-            if (userData.favorites.includes(content.id)) {
-                card.querySelector('.favorite-btn').classList.add('active');
-            }
-        }
+    // Add event listeners
+    const watchBtn = card.querySelector('.watch-btn');
+    const watchlistBtn = card.querySelector('.watchlist-btn');
+    const favoriteBtn = card.querySelector('.favorite-btn');
 
-        // Add event listeners
-        const watchBtn = card.querySelector('.watch-btn');
-        const watchlistBtn = card.querySelector('.watchlist-btn');
-        const favoriteBtn = card.querySelector('.favorite-btn');
-
-        if (watchBtn) {
-            watchBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleContentStatus(content.id, 'watched');
-            });
-        }
-
-        if (watchlistBtn) {
-            watchlistBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleContentStatus(content.id, 'watchlist');
-            });
-        }
-
-        if (favoriteBtn) {
-            favoriteBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleContentStatus(content.id, 'favorites');
-            });
-        }
-
-        card.addEventListener('click', () => {
-            showContentDetails(content);
+    if (watchBtn) {
+        watchBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleContentStatus(content.id, 'watched');
         });
-
-        return card;
     }
 
-    function toggleContentStatus(contentId, status) {
+    if (watchlistBtn) {
+        watchlistBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleContentStatus(content.id, 'watchlist');
+        });
+    }
+
+    if (favoriteBtn) {
+        favoriteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleContentStatus(content.id, 'favorites');
+        });
+    }
+
+    card.addEventListener('click', () => {
+        showContentDetails(content);
+    });
+
+    return card;
+}
+
+    async function toggleContentStatus(contentId, status) {
         if (!currentUser) {
             showNotification('Войдите в аккаунт чтобы добавлять контент', 'warning');
             return;
         }
 
-        if (!userContent[currentUser.id]) {
-            userContent[currentUser.id] = { watched: [], watchlist: [], favorites: [] };
-        }
+        try {
+            const response = await fetch('user_content.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `user_id=${currentUser.id}&content_id=${contentId}&status=${status}&action=toggle`
+            });
 
-        const userData = userContent[currentUser.id];
-        const index = userData[status].indexOf(contentId);
-
-        if (index > -1) {
-            userData[status].splice(index, 1);
-            showNotification(`Убрано из ${getTranslation(status)}`, 'info');
-        } else {
-            userData[status].push(contentId);
-            showNotification(`Добавлено в ${getTranslation(status)}`, 'success');
-        }
-
-        localStorage.setItem('userContent', JSON.stringify(userContent));
-        
-        // Reload user content if we're on the my-content section
-        if (document.getElementById('my-content')?.classList.contains('active')) {
-            loadUserContent();
+            if (response.ok) {
+                const result = await response.json();
+                if (result.success) {
+                    const action = result.action; // 'added' или 'removed'
+                    if (action === 'added') {
+                        showNotification(`Добавлено в ${getTranslation(status)}`, 'success');
+                    } else {
+                        showNotification(`Убрано из ${getTranslation(status)}`, 'info');
+                    }
+                    
+                    // Reload user content if we're on the my-content section
+                    if (document.getElementById('my-content')?.classList.contains('active')) {
+                        loadUserContent();
+                    }
+                } else {
+                    showNotification('Ошибка при обновлении данных', 'error');
+                }
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (error) {
+            console.error('Error toggling content status:', error);
+            showNotification('Ошибка соединения с сервером', 'error');
         }
     }
 
@@ -1242,37 +2329,153 @@
     }
 
     function setLanguage(lang) {
-        localStorage.setItem('language', lang);
-        
-        document.querySelectorAll('.language-btn').forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.dataset.lang === lang) {
-                btn.classList.add('active');
-            }
-        });
-        
-        // Update interface text
-        const discoverLink = document.querySelector('[data-section="discover"]');
-        const myContentLink = document.querySelector('[data-section="my-content"]');
-        const upcomingLink = document.querySelector('[data-section="upcoming"]');
-        const settingsLink = document.querySelector('[data-section="settings"]');
-        const searchInput = document.getElementById('searchInput');
-        
-        if (discoverLink) discoverLink.textContent = translations[lang].discover;
-        if (myContentLink) myContentLink.textContent = translations[lang].myContent;
-        if (upcomingLink) upcomingLink.textContent = translations[lang].upcoming;
-        if (settingsLink) settingsLink.textContent = translations[lang].settings;
-        if (searchInput) searchInput.placeholder = translations[lang].searchPlaceholder;
-        
-        // Update content tabs text
-        document.querySelectorAll('.content-tab').forEach(tab => {
-            const tabType = tab.dataset.tab;
-            if (translations[lang][tabType]) {
-                tab.textContent = translations[lang][tabType];
-            }
-        });
-    }
+    localStorage.setItem('language', lang);
+    
+    document.querySelectorAll('.language-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+        }
+    });
+    
+    updateInterfaceLanguage(lang);
+    updateAuthUI(); // Добавляем обновление UI авторизации
+}
 
+function updateInterfaceLanguage(lang) {
+    const t = translations[lang];
+    
+    // Navigation
+    document.querySelector('[data-section="discover"]').textContent = t.discover;
+    document.querySelector('[data-section="my-content"]').textContent = t.myContent;
+    document.querySelector('[data-section="upcoming"]').textContent = t.upcoming;
+    document.querySelector('[data-section="settings"]').textContent = t.settings;
+    
+    // Auth buttons
+    document.getElementById('loginBtn').textContent = t.login;
+    document.getElementById('registerBtn').textContent = t.register;
+    
+    // Search section
+    document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+    document.getElementById('searchBtn').textContent = t.searchBtn;
+    
+    // Filters
+    document.querySelector('label[for="contentType"]').textContent = t.contentType;
+    document.querySelector('#contentType option[value="all"]').textContent = t.all;
+    document.querySelector('#contentType option[value="movie"]').textContent = t.movie;
+    document.querySelector('#contentType option[value="series"]').textContent = t.series;
+    document.querySelector('#contentType option[value="animation"]').textContent = t.animation;
+    
+    document.querySelector('label[for="genre"]').textContent = t.genre;
+    document.querySelector('#genre option[value="all"]').textContent = t.allGenres;
+    document.querySelector('#genre option[value="action"]').textContent = t.action;
+    document.querySelector('#genre option[value="comedy"]').textContent = t.comedy;
+    document.querySelector('#genre option[value="drama"]').textContent = t.drama;
+    document.querySelector('#genre option[value="fantasy"]').textContent = t.fantasy;
+    document.querySelector('#genre option[value="horror"]').textContent = t.horror;
+    document.querySelector('#genre option[value="sci-fi"]').textContent = t.sciFi;
+    
+    document.querySelector('label[for="yearFrom"]').textContent = t.yearFrom;
+    document.querySelector('label[for="yearTo"]').textContent = t.yearTo;
+    
+    // Section titles
+    document.querySelector('#discover .section-title').textContent = t.discover;
+    document.querySelector('#my-content .section-title').textContent = t.myContent;
+    document.querySelector('#upcoming .section-title').textContent = t.upcoming;
+    document.querySelector('#settings .section-title').textContent = t.accountSettings;
+    
+    // Profile stats
+    const statCards = document.querySelectorAll('.stat-card');
+    if (statCards.length >= 3) {
+        statCards[0].querySelector('div:last-child').textContent = t.watchedCount;
+        statCards[1].querySelector('div:last-child').textContent = t.watchlistCount;
+        statCards[2].querySelector('div:last-child').textContent = t.favoritesCount;
+    }
+    
+    // Content tabs
+    document.querySelectorAll('.content-tab').forEach(tab => {
+        const tabType = tab.dataset.tab;
+        tab.textContent = t[tabType];
+    });
+    
+    // Settings
+    document.querySelectorAll('.settings-option h3').forEach((h3, index) => {
+        if (index === 0) h3.textContent = t.theme;
+        if (index === 1) h3.textContent = t.language;
+        if (index === 2) h3.textContent = t.accountManagement;
+    });
+    
+    document.querySelector('.theme-btn[data-theme="light"]').textContent = t.lightTheme;
+    document.querySelector('.theme-btn[data-theme="dark"]').textContent = t.darkTheme;
+    document.getElementById('logoutBtn').textContent = t.logout;
+    
+    // Auth modal
+    document.querySelector('.auth-tab[data-tab="login"]').textContent = t.login;
+    document.querySelector('.auth-tab[data-tab="register"]').textContent = t.register;
+    
+    // Login form
+    document.querySelector('label[for="loginIdentifier"]').textContent = t.loginIdentifier;
+    document.querySelector('label[for="loginPassword"]').textContent = t.password;
+    document.querySelector('#loginForm button').textContent = t.login;
+    
+    // Register form
+    document.querySelector('label[for="regUsername"]').textContent = t.username;
+    document.querySelector('label[for="regEmail"]').textContent = t.email;
+    document.querySelector('label[for="regPhone"]').textContent = t.phone;
+    document.querySelector('label[for="regPassword"]').textContent = t.password;
+    document.querySelector('label[for="regConfirmPassword"]').textContent = t.confirmPassword;
+    document.querySelector('#registerForm button').textContent = t.register;
+    
+    // Footer
+    const footerParagraphs = document.querySelectorAll('footer p');
+    if (footerParagraphs.length >= 2) {
+        footerParagraphs[0].innerHTML = `&copy; 2024 CineTracker. ${t.copyright}`;
+        footerParagraphs[1].textContent = t.tagline;
+    }
+    
+    // Обновляем существующий контент
+    updateContentCardsLanguage();
+}
+function updateContentCardsLanguage() {
+    const lang = localStorage.getItem('language') || 'ru';
+    const t = translations[lang];
+    
+    // Обновляем все карточки контента
+    document.querySelectorAll('.content-card').forEach(card => {
+        const contentId = parseInt(card.querySelector('.action-btn').dataset.id);
+        const content = contentDatabase.find(c => c.id === contentId);
+        
+        if (content) {
+            const metaElement = card.querySelector('.content-meta');
+            const typeText = content.type === 'movie' ? t.movie : 
+                           content.type === 'series' ? t.series : t.animation;
+            
+            metaElement.innerHTML = `${content.year} • ${typeText}${
+                content.rating ? ` • ⭐ ${content.rating}` : ''
+            }`;
+            
+            // Обновляем title атрибуты кнопок
+            const watchBtn = card.querySelector('.watch-btn');
+            const watchlistBtn = card.querySelector('.watchlist-btn');
+            const favoriteBtn = card.querySelector('.favorite-btn');
+            
+            if (watchBtn) {
+                const inLibrary = watchBtn.classList.contains('active');
+                watchBtn.title = inLibrary ? t.removeWatched : t.markWatched;
+            }
+            
+            if (watchlistBtn) {
+                const inLibrary = watchlistBtn.classList.contains('active');
+                watchlistBtn.title = inLibrary ? t.removeWatchlist : t.addWatchlist;
+            }
+            
+            if (favoriteBtn) {
+                const inLibrary = favoriteBtn.classList.contains('active');
+                favoriteBtn.title = inLibrary ? t.removeFavorite : t.addFavorite;
+            }
+        }
+    });
+}
     function getTranslation(key) {
         const lang = localStorage.getItem('language') || 'ru';
         return translations[lang][key] || key;
